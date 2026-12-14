@@ -2,7 +2,7 @@
 
 # GlyphBeat Studio
 
-[English](README.md) · **Русский** · [План разработки](ROADMAP.md#русский)
+[English](README.md) · **Русский** · [План разработки](ROADMAP.md#русский) · [Telegram](https://t.me/GlyphBeatStudio) · [YouTube](https://www.youtube.com/@GlyphBeatStudio) · [Boosty](https://boosty.to/glyphbeatstudio)
 
 Создайте рингтон для **смартфона Nothing** и выберите, когда загорается каждый глиф. Выделите несколько секунд музыки, попробуйте автоматический эффект или расставьте вспышки вручную по долям. Редактор обрабатывает звук на вашем устройстве.
 

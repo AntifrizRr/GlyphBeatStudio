@@ -2,7 +2,7 @@
 
 # GlyphBeat Studio
 
-**English** · [Русский](README.ru.md) · [Roadmap](ROADMAP.md#english)
+**English** · [Русский](README.ru.md) · [Roadmap](ROADMAP.md#english) · [Telegram](https://t.me/GlyphBeatStudio) · [YouTube](https://www.youtube.com/@GlyphBeatStudio) · [Boosty](https://boosty.to/glyphbeatstudio)
 
 Create a ringtone for your **Nothing phone** and choose exactly when each light flashes. Pick a few seconds of music, try an automatic effect or place flashes on the beat. The editor processes audio on your device.
 
