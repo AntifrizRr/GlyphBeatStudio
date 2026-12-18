@@ -2,14 +2,14 @@
 
 ## English
 
-- **Available in closed Web Alpha 4.3.** Automatic effects, per-group manual editing, a 4/4 step sequencer with bar copying, project save and restore, Ogg/Opus export, and the English/Russian interface. Manual ringtone playback was confirmed on Nothing Phone (2).
-- **Next in the editor.** Layered patterns and automatic effect changes.
-- **Device testing.** Document import and playback separately for each Nothing model and OS version as owners submit results.
-- **Android.** An offline Android app is planned. Public builds and supported models will be announced when they are ready.
+- **[Web Alpha 6.0.1](https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1)** · Offline editing, tempo detection, presets, effect cycles, manual and automatic layers, a 4/4 sequencer, project files and Ogg/Opus export. The editor shows startup instructions in file viewers that cannot run it.
+- **Device testing** · Phone (2) passed preview and locked-screen call tests with a sample and a custom ringtone. [Share a result](https://github.com/AntifrizRr/GlyphBeatStudio/issues/new?template=device-test.yml) to help verify other profiles and Nothing OS versions.
+- **Next** · Improve preview contrast, refine device layouts and expand the patterns available for monochrome Glyph Matrix displays.
+- **Android** · An offline app is planned. The current download is a browser-based editor.
 
 ## Русский
 
-- **В закрытой Web Alpha 4.3** доступны автоматические эффекты, ручное редактирование по группам, секвенсор 4/4 с копированием тактов, сохранение и открытие проекта, экспорт Ogg/Opus и интерфейс на двух языках. Ручной рингтон проверен на Nothing Phone (2).
-- **Дальше в редакторе** планируются многослойные паттерны и автоматическая смена эффектов.
-- **Проверка телефонов.** По отчётам владельцев будем отдельно отмечать результат импорта и воспроизведения для каждой модели и версии Nothing OS.
-- **Android.** Планируется офлайн-приложение. О доступности публичных сборок и поддерживаемых моделях сообщим по итогам тестов.
+- **[Веб-альфа 6.0.1](https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1)** · Офлайн-редактор с определением темпа, пресетами, сменой эффектов по тактам, слоями, секвенсором 4/4, сохранением проектов и экспортом Ogg/Opus. В просмотрщиках файлов доступна подсказка по запуску.
+- **Проверка устройств** · На Phone (2) проверили предпросмотр и звонок на заблокированный телефон с тестовым и собственным рингтонами. [Результаты пользователей](https://github.com/AntifrizRr/GlyphBeatStudio/issues/new?template=device-test.yml) помогут проверить другие модели и версии Nothing OS.
+- **Дальше** · Повысить контрастность вспышек в предпросмотре, уточнить схемы телефонов и добавить рисунки для монохромных дисплеев Glyph Matrix.
+- **Android** · Планируем офлайн-приложение. Сейчас доступен редактор для браузера.
