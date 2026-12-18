@@ -31,7 +31,7 @@ body:
     attributes:
       label: Editor version and test name / Версия редактора и название теста
       description: "For test results / Для результатов теста"
-      placeholder: "Alpha 4.3 · Phone2-Beat-Check"
+      placeholder: "Web Alpha 6.0.1 · Phone2-Tide-6"
   - type: dropdown
     id: scenario
     attributes:
@@ -39,7 +39,7 @@ body:
       options:
         - "Volunteering / Пока только заявка"
         - "Preview in the system or Composer / Предпросмотр в системе или Composer"
-        - "Incoming call / Входящий звонок"
+        - "Incoming call with screen locked / Звонок на заблокированный телефон"
         - "Both / Оба варианта"
   - type: textarea
     id: result
