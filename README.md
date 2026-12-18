@@ -1,38 +1,71 @@
-<p align="center"><img src="media/glyphbeat.png" width="78" alt="GlyphBeat Studio"></p>
+<p align="center">
+  <img src="media/banner.png" width="100%" alt="GlyphBeat Studio — Beyond the ringtone.">
+</p>
 
-# GlyphBeat Studio
+<p align="center">
+  <strong>English</strong> · <a href="README.ru.md">Русский</a> · <a href="https://youtu.be/kvOtjghzMZU">Watch the 44-second demo</a> · <a href="ROADMAP.md#english">Roadmap</a>
+</p>
 
-**English** · [Русский](README.ru.md) · [Roadmap](ROADMAP.md#english) · [Telegram](https://t.me/GlyphBeatStudio) · [YouTube](https://www.youtube.com/@GlyphBeatStudio) · [Boosty](https://boosty.to/glyphbeatstudio)
+<p align="center">
+  <strong>Turn a few seconds of music into a Glyph ringtone for your Nothing phone.</strong><br>
+  The free editor runs offline in your browser. Your music stays on your device.
+</p>
 
-Create a music-synced Glyph ringtone for your **Nothing phone**. Pick a clip, set the beat and choose when each group of lights flashes. The editor runs offline in a browser and keeps your audio on your device.
+<p align="center">
+  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip"><img src="media/download-en.png" width="330" alt="Download editor · Web Alpha 6.0.1 · ZIP"></a><br>
+  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip">Web Alpha 6.0.1 · ZIP</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
+</p>
 
-**[Download Web Alpha 6.0.1 · ZIP](https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip)** · [Release notes & SHA-256](https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1) · [License agreement](legal/EULA.en.md)
+## An incoming call on Nothing Phone (2)
 
-## Try an eight-second ringtone
+<p align="center">
+  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/raw/refs/heads/main/media/phone-2-call.mp4"><img src="media/phone-2-call.webp" width="500" alt="The Glyph lights on a real Phone (2) flash in time with the ringtone during an incoming call."></a><br>
+  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/raw/refs/heads/main/media/phone-2-call.mp4">Download the recording with sound · MP4 · 14 s</a><br>
+  <sub>The silent preview is from an Alpha 5.1 test.</sub>
+</p>
 
-1. Extract the ZIP, read the license agreement and open `GlyphBeat Studio.html`. On Android, open the extracted HTML in Chrome. Google Drive preview may only show instructions.
-2. Select **Nothing Phone (2)** and **Load demo**. Set the clip to **0–8 seconds**, choose **Auto → Tide** and set **120 BPM** with **0 ms** grid offset. Press **Play**. Watch the wave turn into a fill at 4 seconds and a mirror effect at 6 seconds.
-3. Export the OGG. On Phone (2), copy it to `Ringtones/Compositions` in internal storage and open the Glyph Composer library. You can also try `demo/Phone2-Tide-6.ogg` from the ZIP.
+We tested the **Tide** sample from the ZIP and a custom ringtone on Phone (2). Both played with sound and lights in Glyph Composer and during incoming calls with the screen locked.
 
-**Tested on Nothing Phone (2)** · The Tide sample and a custom export both played with sound and Glyph lights in the Glyph Composer preview and during incoming calls with the screen locked.
+## Try a ringtone without opening the editor
 
-## Make it your own
+On **Phone (2)**, extract the editor ZIP and copy `demo/Phone2-Tide-6.ogg` to `Ringtones/Compositions` in internal storage. Open the Glyph Composer library to try it.
 
-![Waveform selection, light controls and the Phone (2) preview](media/editor.jpg)
+## Make the same eight-second ringtone
 
-- Loop part of a track, estimate its tempo or tap along to set the beat.
-- Try six presets per phone profile, change effects by bar and save your own combinations.
-- Layer automatic lighting with manual flashes on a timeline or a 4/4 step sequencer.
-- Save the project as JSON and keep the original audio to reopen it later. Export your ringtone as Ogg/Opus.
+1. Read the [license agreement](legal/EULA.en.md) and open the extracted `GlyphBeat Studio.html` in a browser. On Android, open the file in Chrome. Google Drive preview may only show instructions.
+2. Choose **Nothing Phone (2)**, click **Load demo** and select the first **8 seconds**.
+3. Select **Auto → Tide**. Set **120 BPM** and a grid offset of **0 ms**. Press **Play**. The wave turns into a fill at 4 seconds and a mirror effect at 6 seconds.
+4. Click **Download OGG** and copy the exported file to the same folder on your phone.
 
-![Four frames from a real Phone (2) showing the camera lights, the centre ring, the USB strip and a pause](media/phone-2.jpg)
+## Give each Glyph group its own rhythm
 
-*Earlier manual pattern test on Phone (2), Alpha 4.2.1. The lights move from the cameras to the ring and USB strip, then pause while the sound continues.*
+With the **Three Signals** preset for Phone (2), the camera lights follow the bass, the ring responds to high frequencies and the USB strip marks the beat. The diagonal and USB dot stay dark.
 
-## Test your phone
+<p align="center">
+  <img src="media/mixer-en.png" width="640" alt="Three Signals mixer diagram. Camera, bass at 100%. Ring, highs at 80%. USB strip, beats at 60%.">
+</p>
 
-Profiles for Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) and (4a) Pro are experimental. Import and playback may vary with Nothing OS. The web editor supports English and Russian. An Android app is planned.
+Open [Three Signals for Phone (2)](examples/Phone2-Three-Signals.glyphbeat-preset.json) and click **Download raw file**. In the editor, select **Phone (2)**, load the demo and choose **Auto → Preset library → Open JSON**. Select the saved file and press **Play**. The preset contains only lighting settings, so you can try it with your own music too.
 
-[Share a device test](https://github.com/AntifrizRr/GlyphBeatStudio/issues/new?template=device-test.yml) and select **I have a result**. Include your model, Nothing OS version if known and whether the audio and lights worked in preview or during a call. Issues are public. Leave out phone numbers and music files. [Report security issues privately](SECURITY.md).
+### Explore the editor
 
-GlyphBeat Studio is an independent project with no affiliation to Nothing. The free edition is [proprietary](legal/LICENSE.md). [Third-party notices](legal/THIRD_PARTY_NOTICES.md) · [Support development on Boosty](https://boosty.to/glyphbeatstudio)
+- Loop a clip and detect its tempo or tap along to set it by ear.
+- Start with any of six presets per profile and change effects by bar.
+- Add manual flashes to automatic lighting using the timeline or the 4/4 step sequencer.
+- Save your project as JSON and keep the original audio to reopen it later. Export the finished ringtone as Ogg/Opus.
+
+[View the editor full size](media/editor.jpg) · [See a manual pattern on Phone (2)](media/phone-2.jpg)
+
+## Does it work on your Nothing phone?
+
+Profiles for Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) and (4a) Pro are experimental. Import and playback may vary with Nothing OS.
+
+[Share a device test](https://github.com/AntifrizRr/GlyphBeatStudio/issues/new?template=device-test.yml) and select **I have a result**. Include your model and Nothing OS version if known. Tell us whether the audio and lights worked in the preview and during a call. Reports are public. Leave out personal details and music files. [Report security issues privately](SECURITY.md).
+
+---
+
+The editor is available in English and Russian. An [Android app is planned](ROADMAP.md#english).
+
+[Telegram](https://t.me/GlyphBeatStudio) · [YouTube](https://www.youtube.com/@GlyphBeatStudio) · [Support development on Boosty](https://boosty.to/glyphbeatstudio)
+
+GlyphBeat Studio is an independent project with no affiliation to Nothing. The free edition is [proprietary](legal/LICENSE.md). [Third-party notices](legal/THIRD_PARTY_NOTICES.md)
