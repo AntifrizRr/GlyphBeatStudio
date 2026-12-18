@@ -16,6 +16,10 @@
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip">Web Alpha 6.0.1 · ZIP</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
 </p>
 
+<p align="center">
+  🧡 <a href="https://boosty.to/glyphbeatstudio"><strong>Support development on Boosty</strong></a>
+</p>
+
 ## An incoming call on Nothing Phone (2)
 
 <p align="center">
@@ -66,6 +70,6 @@ Profiles for Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) and (4a) Pro 
 
 The editor is available in English and Russian. An [Android app is planned](ROADMAP.md#english).
 
-[Telegram](https://t.me/GlyphBeatStudio) · [YouTube](https://www.youtube.com/@GlyphBeatStudio) · [Support development on Boosty](https://boosty.to/glyphbeatstudio)
+[Telegram](https://t.me/GlyphBeatStudio) · [YouTube](https://www.youtube.com/@GlyphBeatStudio) · [Boosty](https://boosty.to/glyphbeatstudio)
 
 GlyphBeat Studio is an independent project with no affiliation to Nothing. The free edition is [proprietary](legal/LICENSE.md). [Third-party notices](legal/THIRD_PARTY_NOTICES.md)
