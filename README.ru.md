@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/?lang=ru"><strong>Сайт и примеры рингтонов</strong></a><br><br>
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip"><img src="media/download-ru.png" width="330" alt="Скачать редактор · Web Alpha 6.0.1 · ZIP"></a><br>
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip">Web Alpha 6.0.1 · ZIP</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1">Описание выпуска и SHA-256</a> · <a href="legal/EULA.ru.md">Лицензия</a>
 </p>
