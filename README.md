@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/?lang=en"><strong>Website and ringtone previews</strong></a><br><br>
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/?lang=en&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_en"><strong>Website and ringtone previews</strong></a><br><br>
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip"><img src="media/download-en.png" width="330" alt="Download editor · Web Alpha 6.0.1 · ZIP"></a><br>
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip">Web Alpha 6.0.1 · ZIP</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
 </p>
