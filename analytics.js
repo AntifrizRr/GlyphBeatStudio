@@ -49,13 +49,15 @@
   tracker.onerror = () => { queue = null; };
   document.head.append(tracker);
 
-  const trackName = url => /\/(Tide|Cycle|Beat|Layers)\.(ogg|mp3)$/i.exec(url)?.[1];
+  const trackName = url => /\/(Tide|Cycle|Beat|Layers|Phone2-Contrast-6\.1|Phone4a-Bar-6\.1|Phone4aPro-Matrix-6\.1)\.(ogg|mp3)$/i.exec(url)?.[1];
   const clicks = e => {
     const link = e.target.closest('a[href]');
     if (!link) return;
     const href = new URL(link.href);
-    if (link.classList.contains('zip')) {
-      event('editor_download_click', {placement:link.classList.contains('primary')?'hero':'guide'});
+    if (link.classList.contains('launch')) {
+      event('editor_open_click', {placement: link.closest('.actions')?'hero':'guide'});
+    } else if (link.classList.contains('zip')) {
+      event('editor_download_click', {placement:link.closest('.actions')?'hero':'guide'});
     } else if (href.pathname.endsWith('.ogg') && trackName(link.href)) {
       event('ringtone_download_click', {track:trackName(link.href), placement:link.id==='saveTrack'?'player':'faq'});
     } else if (href.hostname === 'github.com') {

@@ -178,3 +178,13 @@ h1{font-size:7.9vw}.copy p{font-size:1.03rem;max-width:22em}.copy{max-width:56%}
 @media(max-width:375px){.meta span:last-child,.meta i:last-of-type{display:none}.model{font-size:.75rem}#cover{width:36px;height:36px}.current{gap:6px}}
 @media(max-width:359px){#cover{display:none}}
 @media(min-width:961px) and (max-height:805px){.heroRow{padding:38px 0;min-height:clamp(493px,calc(100svh - 236px),575px)}h1{font-size:min(7.28vw,12vh);margin-top:18px;margin-bottom:20px}.copy p{font-size:1.125rem}.actions{margin-top:26px}.meta{margin-top:12px}.navBar{height:82px}.device{height:82%}.player{padding-block:18px}}
+
+.actions{flex-wrap:wrap}
+.subactions{display:flex;gap:20px;align-items:center;margin-top:6px}
+.subactions .terms{color:#bcbcbc;text-decoration:underline;text-underline-offset:4px;font-size:.86rem}
+#watch{font-size:.9rem;border:none;background:transparent;padding:0;height:44px;flex:0 0 auto}
+#watch svg{height:18px;width:18px}
+.subactions+.meta{margin-top:5px}
+#new61{scroll-margin-top:20px}
+@media(max-width:760px){.subactions{justify-content:center}}
+@media(max-width:359px){#watch{width:auto}}

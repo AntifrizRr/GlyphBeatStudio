@@ -7,13 +7,15 @@ const wave=$('#wave'), graph=$('#spectrum'), art=$('.art');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const ids=['Tide','Layers','Beat','Cycle'];
 const labels=['Прилив','Слои','Пульс','Цикл'];
-const translations=$$('[data-en],[data-label]').map(el=>({el,ru:el.getAttribute('aria-label')||el.textContent}));
+const translations=$$('[data-en],[data-label]').map(el=>({el,ru:el.dataset.ru??el.getAttribute('aria-label')??el.textContent}));
 let en=false, song=0, frames='', peaks=[], raf=0;
 const time=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
 const label=(e,txt)=>{e.setAttribute('aria-label',txt);e.title=txt};
 function setLanguage(code){
  en=code==='en';
  document.documentElement.lang=code;
+ $$('.launch').forEach(el=>el.href='editor.html#demo-'+code);
+ $('.terms').href='https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.'+code+'.md';
  document.title=en?'GlyphBeat Studio — Free Glyph ringtone editor for Nothing Phone':'GlyphBeat Studio — Редактор рингтонов для Nothing Phone';
  for(const {el,ru} of translations) {
    if(el.dataset.label) label(el,en?el.dataset.label:ru);
@@ -252,7 +254,12 @@ cinema.onclick=e=>{if(e.target===cinema)cinema.close()};
 cinema.onclose=()=>{film.pause()};
 call.onplay=()=>{audio.pause();film.pause()};
 let userLang;try{userLang=localStorage.getItem('glyphbeat-lang')}catch{}
-const pref=new URLSearchParams(location.search).get('lang')||userLang;
+const pref=new URLSearchParams(location.search).get('lang')||
+ (document.documentElement.dataset.autoLang?userLang:document.documentElement.lang);
+const showNews=()=>{if(location.hash==='#new61')$('#new61').open=true};
+window.addEventListener('hashchange',showNews);
+$('.version').addEventListener('click',()=>{$('#new61').open=true});
+showNews();
 setLanguage(['ru','en'].includes(pref)?pref:(/^ru/i.test(navigator.language)?'ru':'en'));
 chooseSong(0);
 drawWave($('#clipWave'),0,true);
