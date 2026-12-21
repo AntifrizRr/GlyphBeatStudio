@@ -8,13 +8,13 @@
 
 <p align="center">
   <strong>Создайте рингтон для Nothing и настройте глифы в такт музыке.</strong><br>
-  Бесплатный редактор работает офлайн в браузере. Музыка остаётся на устройстве.
+  Бесплатный редактор открывается с сайта и работает офлайн из ZIP. Музыка остаётся на устройстве.
 </p>
 
 <p align="center">
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/?lang=ru&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_ru"><strong>Сайт и примеры рингтонов</strong></a><br><br>
-  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip"><img src="media/download-ru.png" width="330" alt="Скачать редактор · Web Alpha 6.0.1 · ZIP"></a><br>
-  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip">Web Alpha 6.0.1 · ZIP</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1">Описание выпуска и SHA-256</a> · <a href="legal/EULA.ru.md">Лицензия</a>
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/ru.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_ru"><strong>Сайт и демо для Nothing Phone</strong></a><br><br>
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-ru"><strong>Открыть редактор с демо</strong></a><br>
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Скачать ZIP для работы офлайн · 6.1</a> · <a href="CHANGELOG.md#русский">Описание выпуска и SHA-256</a> · <a href="legal/EULA.ru.md">Лицензия</a>
 </p>
 
 <p align="center">
@@ -29,18 +29,22 @@
   <sub>Фрагмент без звука из теста Alpha 5.1.</sub>
 </p>
 
-На Phone (2) мы проверили **«Прилив»** из архива и собственный рингтон. У обоих работали звук и подсветка в Glyph Composer и при входящем звонке на заблокированный телефон.
+В **Web Alpha 6.1** на Phone (2) проверили импорт контрольного рингтона «Контраст» и собственного экспорта. Оба воспроизводились со звуком и подсветкой в Glyph Composer и при звонке на заблокированный телефон.
 
-## Попробуйте рингтон без запуска редактора
+## Выберите восьмисекундный OGG для своей модели
 
-На **Phone (2)** распакуйте архив с редактором и скопируйте файл `demo/Phone2-Tide-6.ogg` в папку `Ringtones/Compositions` во внутренней памяти. Откройте библиотеку Glyph Composer и включите рингтон.
+- [Phone (2) · Контраст](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone2-Contrast-6.1.ogg) — камеры, диагональ, кольцо, полоска и точка USB. Четыре повтора с нарастанием яркости. Перенесите OGG в `Ringtones/Compositions` и откройте библиотеку Glyph Composer.
+- [Phone (4a) · Полоска](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4a-Bar-6.1.ogg) — верхняя, средняя и нижняя пары, затем все шесть сегментов.
+- [Phone (4a) Pro · Матрица](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4aPro-Matrix-6.1.ogg) — четыре секунды сердца и четыре секунды колец.
 
-## Как собрать тот же восьмисекундный рингтон
+Оба варианта (4a) экспериментальные. Попробуйте системный выбор мелодии. Для Phone (3) выберите его в редакторе и экспортируйте отдельный OGG. Работу «Сердца» и «Колец» проверили в редакторе. Проверка на физических устройствах с Glyph Matrix пока открыта.
 
-1. Прочитайте [лицензионное соглашение](legal/EULA.ru.md) и откройте распакованный файл `GlyphBeat Studio.html` в браузере. На Android используйте Chrome. В предпросмотре Google Диска может появиться только инструкция.
+## Как собрать «Прилив» на восемь секунд
+
+1. Прочитайте [лицензионное соглашение](legal/EULA.ru.md). [Открыть редактор](https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-ru) можно прямо на сайте. Для работы офлайн распакуйте ZIP и откройте `GlyphBeat Studio.html` в браузере. На Android выберите Chrome. В предпросмотре Google Диска может появиться только инструкция.
 2. Выберите **Nothing Phone (2)**, нажмите **«Загрузить демо»** и выделите первые **8 секунд**.
 3. Выберите **«Авто» → «Прилив»**. Задайте **120 BPM** и сдвиг сетки **0 мс**. Нажмите **«Слушать»**. Через четыре секунды волну сменит заполнение, а ещё через две появится зеркальный эффект.
-4. Нажмите **«Скачать OGG»** и скопируйте готовый файл в ту же папку на телефоне.
+4. Нажмите **«Скачать OGG»** и скопируйте готовый файл в `Ringtones/Compositions` на Phone (2).
 
 ## Задайте каждой группе глифов свой ритм
 
@@ -54,6 +58,7 @@
 
 ### Что ещё можно сделать в редакторе
 
+- Приблизить схему и усилить слабые вспышки на экране. Яркость в OGG останется прежней.
 - Зациклить фрагмент и определить темп автоматически или настучать его в такт музыке.
 - Выбрать один из шести пресетов для своей модели и настроить смену эффектов по тактам.
 - Добавить к автоматической подсветке ручные вспышки на таймлайне или в секвенсоре 4/4.
