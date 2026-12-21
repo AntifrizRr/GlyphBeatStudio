@@ -31,7 +31,7 @@ body:
     attributes:
       label: Editor version and test name / Версия редактора и название теста
       description: "For test results / Для результатов теста"
-      placeholder: "Web Alpha 6.0.1 · Phone2-Tide-6"
+      placeholder: "Web Alpha 6.1 · Phone2-Contrast-6.1"
   - type: dropdown
     id: scenario
     attributes:
@@ -45,4 +45,4 @@ body:
     id: result
     attributes:
       label: What happened on your phone? / Что получилось на телефоне?
-      description: "For test results, describe import, playback and the light sequence. / Для отчёта укажите, прошёл ли импорт, был ли звук и какие зоны загорелись по порядку."
+      description: "Did import work? Describe sound and lights separately for preview and calls. / Прошёл ли импорт? Опишите звук и подсветку отдельно для предпросмотра и звонка."

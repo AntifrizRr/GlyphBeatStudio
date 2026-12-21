@@ -8,13 +8,13 @@
 
 <p align="center">
   <strong>Turn a few seconds of music into a Glyph ringtone for your Nothing phone.</strong><br>
-  The free editor runs offline in your browser. Your music stays on your device.
+  Try it in your browser or use the free offline ZIP. Your music stays on your device.
 </p>
 
 <p align="center">
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/?lang=en&amp;utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_en"><strong>Website and ringtone previews</strong></a><br><br>
-  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip"><img src="media/download-en.png" width="330" alt="Download editor · Web Alpha 6.0.1 · ZIP"></a><br>
-  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.0.1/GlyphBeat-Studio-Web-Alpha-6.0.1-public.zip">Web Alpha 6.0.1 · ZIP</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.0.1">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/en.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_en"><strong>Website and Nothing Phone demos</strong></a><br><br>
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-en"><strong>Open the editor with a demo</strong></a><br>
+  <a href="https://antifrizrr.github.io/GlyphBeatStudio/downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Download the offline ZIP · 6.1</a> · <a href="CHANGELOG.md#english">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
 </p>
 
 <p align="center">
@@ -29,18 +29,22 @@
   <sub>The silent preview is from an Alpha 5.1 test.</sub>
 </p>
 
-We tested the **Tide** sample from the ZIP and a custom ringtone on Phone (2). Both played with sound and lights in Glyph Composer and during incoming calls with the screen locked.
+In **Web Alpha 6.1**, we imported the Contrast sample and a custom export on Phone (2). Both played with sound and lights in Glyph Composer and during incoming calls with the screen locked.
 
-## Try a ringtone without opening the editor
+## Try an eight-second OGG for your model
 
-On **Phone (2)**, extract the editor ZIP and copy `demo/Phone2-Tide-6.ogg` to `Ringtones/Compositions` in internal storage. Open the Glyph Composer library to try it.
+- [Phone (2) · Contrast](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone2-Contrast-6.1.ogg) — cameras, diagonal, ring, USB strip and dot. Four passes get brighter. Copy the OGG to `Ringtones/Compositions` and open the Glyph Composer library.
+- [Phone (4a) · Bar](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4a-Bar-6.1.ogg) — top, middle and bottom pairs, then all six segments.
+- [Phone (4a) Pro · Matrix](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4aPro-Matrix-6.1.ogg) — four seconds of Heart followed by four seconds of Rings.
 
-## Make the same eight-second ringtone
+Both (4a) profiles are experimental. Try the system ringtone picker. For Phone (3), select that model and export a separate OGG. Heart and Rings have been tested in the editor. Physical Glyph Matrix playback still needs verification.
 
-1. Read the [license agreement](legal/EULA.en.md) and open the extracted `GlyphBeat Studio.html` in a browser. On Android, open the file in Chrome. Google Drive preview may only show instructions.
+## Make the eight-second Tide ringtone
+
+1. Read the [license agreement](legal/EULA.en.md). [Open the editor](https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-en) or extract the ZIP and open `GlyphBeat Studio.html` in a browser. Use Chrome on Android. Google Drive preview may only show instructions.
 2. Choose **Nothing Phone (2)**, click **Load demo** and select the first **8 seconds**.
 3. Select **Auto → Tide**. Set **120 BPM** and a grid offset of **0 ms**. Press **Play**. The wave turns into a fill at 4 seconds and a mirror effect at 6 seconds.
-4. Click **Download OGG** and copy the exported file to the same folder on your phone.
+4. Click **Download OGG** and copy the exported file to `Ringtones/Compositions` on Phone (2).
 
 ## Give each Glyph group its own rhythm
 
@@ -54,6 +58,7 @@ Open [Three Signals for Phone (2)](examples/Phone2-Three-Signals.glyphbeat-prese
 
 ### Explore the editor
 
+- Zoom in and boost faint flashes on screen without changing brightness in the OGG.
 - Loop a clip and detect its tempo or tap along to set it by ear.
 - Start with any of six presets per profile and change effects by bar.
 - Add manual flashes to automatic lighting using the timeline or the 4/4 step sequencer.
