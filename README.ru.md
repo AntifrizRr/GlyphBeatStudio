@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <strong>Русский</strong> · <a href="https://youtu.be/kvOtjghzMZU">Редактор за 44 секунды</a> · <a href="ROADMAP.md#русский">План разработки</a>
+  <a href="README.md">English</a> · <strong>Русский</strong> · <a href="https://youtu.be/kvOtjghzMZU">Редактор за 44 секунды</a> · <a href="CHANGELOG.md#русский">Изменения</a> · <a href="ROADMAP.md#русский">План разработки</a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://antifrizrr.github.io/GlyphBeatStudio/ru.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_ru"><strong>Сайт и демо для Nothing Phone</strong></a><br><br>
   <a href="https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-ru"><strong>Открыть редактор с демо</strong></a><br>
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Скачать ZIP для работы офлайн · 6.1</a> · <a href="CHANGELOG.md#русский">Описание выпуска и SHA-256</a> · <a href="legal/EULA.ru.md">Лицензия</a>
+  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Скачать ZIP для работы офлайн · 6.1</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.1">Описание выпуска и SHA-256</a> · <a href="legal/EULA.ru.md">Лицензия</a>
 </p>
 
 <p align="center">
