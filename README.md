@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.ru.md">Русский</a> · <a href="https://youtu.be/kvOtjghzMZU">Watch the 44-second demo</a> · <a href="ROADMAP.md#english">Roadmap</a>
+  <strong>English</strong> · <a href="README.ru.md">Русский</a> · <a href="https://youtu.be/kvOtjghzMZU">Watch the 44-second demo</a> · <a href="CHANGELOG.md#english">Changelog</a> · <a href="ROADMAP.md#english">Roadmap</a>
 </p>
 
 <p align="center">
@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://antifrizrr.github.io/GlyphBeatStudio/en.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_en"><strong>Website and Nothing Phone demos</strong></a><br><br>
   <a href="https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-en"><strong>Open the editor with a demo</strong></a><br>
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Download the offline ZIP · 6.1</a> · <a href="CHANGELOG.md#english">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
+  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Download the offline ZIP · 6.1</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.1">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
 </p>
 
 <p align="center">
