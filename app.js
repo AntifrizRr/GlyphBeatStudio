@@ -13,13 +13,25 @@ const time=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
 const label=(e,txt)=>{e.setAttribute('aria-label',txt);e.title=txt};
 const sourceLanguage=document.documentElement.lang;
 const descriptions=$$('meta[data-alt-content]').map(tag=>({tag,original:tag.content}));
+const structured=$('#structured-data');
+const initialMarkup=structured.textContent;
 function setLanguage(code){
+ if(code===sourceLanguage){
+   structured.textContent=initialMarkup;
+ }else{
+   const markup=JSON.parse(initialMarkup);
+   const changes=JSON.parse(structured.dataset.alternate);
+   markup['@graph'].forEach((node,i)=>Object.assign(node,changes[i]));
+   structured.textContent=JSON.stringify(markup);
+ }
+ const preview=$('.device img');
+ preview.alt=code==='en'?preview.dataset.altEn:preview.dataset.altRu;
  for(const {tag,original} of descriptions)tag.content=code===sourceLanguage?original:tag.dataset.altContent;
  en=code==='en';
  document.documentElement.lang=code;
  $$('.launch').forEach(el=>el.href='editor.html#demo-'+code);
  $('.terms').href='https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.'+code+'.md';
- document.title=en?'GlyphBeat Studio — Free Glyph ringtone editor for Nothing Phone':'GlyphBeat Studio — Редактор рингтонов для Nothing Phone';
+ document.title=$('meta[property="og:title"]').content;
  for(const {el,ru} of translations) {
    if(el.dataset.label) label(el,en?el.dataset.label:ru);
    else el.firstChild.nodeValue=en?el.dataset.en:ru;
@@ -285,10 +297,13 @@ call.onplay=()=>{audio.pause();film.pause()};
 let userLang;try{userLang=localStorage.getItem('glyphbeat-lang')}catch{}
 const pref=new URLSearchParams(location.search).get('lang')||
  (document.documentElement.dataset.autoLang?userLang:document.documentElement.lang);
-const showNews=()=>{if(location.hash==='#new61')$('#new61').open=true};
-window.addEventListener('hashchange',showNews);
-$('.version').addEventListener('click',()=>{$('#new61').open=true});
-showNews();
+function revealAnswer(hash){
+ const answer=document.getElementById(hash.slice(1));
+ if(answer && answer.tagName==='DETAILS')answer.open=true;
+}
+window.addEventListener('hashchange',()=>revealAnswer(location.hash));
+$$('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>revealAnswer(link.hash)));
+revealAnswer(location.hash);
 setLanguage(['ru','en'].includes(pref)?pref:(/^ru/i.test(navigator.language)?'ru':'en'));
 chooseSong(0);
 drawWave($('#clipWave'),0,true);
