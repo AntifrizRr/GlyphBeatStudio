@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/ru.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_ru"><strong>Сайт и демо для Nothing Phone</strong></a><br><br>
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-ru"><strong>Открыть редактор с демо</strong></a><br>
+  <a href="https://glyphbeat.com/ru.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_ru"><strong>Сайт и демо для Nothing Phone</strong></a><br><br>
+  <a href="https://glyphbeat.com/editor.html#demo-ru"><strong>Открыть редактор с демо</strong></a><br>
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Скачать ZIP для работы офлайн · 6.1</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.1">Описание выпуска и SHA-256</a> · <a href="legal/EULA.ru.md">Лицензия</a>
 </p>
 
@@ -33,15 +33,15 @@
 
 ## Выберите восьмисекундный OGG для своей модели
 
-- [Phone (2) · Контраст](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone2-Contrast-6.1.ogg) — камеры, диагональ, кольцо, полоска и точка USB. Четыре повтора с нарастанием яркости. Перенесите OGG в `Ringtones/Compositions` и откройте библиотеку Glyph Composer.
-- [Phone (4a) · Полоска](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4a-Bar-6.1.ogg) — верхняя, средняя и нижняя пары, затем все шесть сегментов.
-- [Phone (4a) Pro · Матрица](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4aPro-Matrix-6.1.ogg) — четыре секунды сердца и четыре секунды колец.
+- [Phone (2) · Контраст](https://glyphbeat.com/downloads/Phone2-Contrast-6.1.ogg) — камеры, диагональ, кольцо, полоска и точка USB. Четыре повтора с нарастанием яркости. Перенесите OGG в `Ringtones/Compositions` и откройте библиотеку Glyph Composer.
+- [Phone (4a) · Полоска](https://glyphbeat.com/downloads/Phone4a-Bar-6.1.ogg) — верхняя, средняя и нижняя пары, затем все шесть сегментов.
+- [Phone (4a) Pro · Матрица](https://glyphbeat.com/downloads/Phone4aPro-Matrix-6.1.ogg) — четыре секунды сердца и четыре секунды колец.
 
 Оба варианта (4a) экспериментальные. Попробуйте системный выбор мелодии. Для Phone (3) выберите его в редакторе и экспортируйте отдельный OGG. Работу «Сердца» и «Колец» проверили в редакторе. Проверка на физических устройствах с Glyph Matrix пока открыта.
 
 ## Как собрать «Прилив» на восемь секунд
 
-1. Прочитайте [лицензионное соглашение](legal/EULA.ru.md). [Открыть редактор](https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-ru) можно прямо на сайте. Для работы офлайн распакуйте ZIP и откройте `GlyphBeat Studio.html` в браузере. На Android выберите Chrome. В предпросмотре Google Диска может появиться только инструкция.
+1. Прочитайте [лицензионное соглашение](legal/EULA.ru.md). [Открыть редактор](https://glyphbeat.com/editor.html#demo-ru) можно прямо на сайте. Для работы офлайн распакуйте ZIP и откройте `GlyphBeat Studio.html` в браузере. На Android выберите Chrome. В предпросмотре Google Диска может появиться только инструкция.
 2. Выберите **Nothing Phone (2)**, нажмите **«Загрузить демо»** и выделите первые **8 секунд**.
 3. Выберите **«Авто» → «Прилив»**. Задайте **120 BPM** и сдвиг сетки **0 мс**. Нажмите **«Слушать»**. Через четыре секунды волну сменит заполнение, а ещё через две появится зеркальный эффект.
 4. Нажмите **«Скачать OGG»** и скопируйте готовый файл в `Ringtones/Compositions` на Phone (2).

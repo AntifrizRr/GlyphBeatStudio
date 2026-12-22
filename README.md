@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/en.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_en"><strong>Website and Nothing Phone demos</strong></a><br><br>
-  <a href="https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-en"><strong>Open the editor with a demo</strong></a><br>
+  <a href="https://glyphbeat.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=web_alpha&amp;utm_content=readme_en"><strong>Website and Nothing Phone demos</strong></a><br><br>
+  <a href="https://glyphbeat.com/editor.html#demo-en"><strong>Open the editor with a demo</strong></a><br>
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip">Download the offline ZIP · 6.1</a> · <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.1">Release notes &amp; SHA-256</a> · <a href="legal/EULA.en.md">License</a>
 </p>
 
@@ -33,15 +33,15 @@ In **Web Alpha 6.1**, we imported the Contrast sample and a custom export on Pho
 
 ## Try an eight-second OGG for your model
 
-- [Phone (2) · Contrast](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone2-Contrast-6.1.ogg) — cameras, diagonal, ring, USB strip and dot. Four passes get brighter. Copy the OGG to `Ringtones/Compositions` and open the Glyph Composer library.
-- [Phone (4a) · Bar](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4a-Bar-6.1.ogg) — top, middle and bottom pairs, then all six segments.
-- [Phone (4a) Pro · Matrix](https://antifrizrr.github.io/GlyphBeatStudio/downloads/Phone4aPro-Matrix-6.1.ogg) — four seconds of Heart followed by four seconds of Rings.
+- [Phone (2) · Contrast](https://glyphbeat.com/downloads/Phone2-Contrast-6.1.ogg) — cameras, diagonal, ring, USB strip and dot. Four passes get brighter. Copy the OGG to `Ringtones/Compositions` and open the Glyph Composer library.
+- [Phone (4a) · Bar](https://glyphbeat.com/downloads/Phone4a-Bar-6.1.ogg) — top, middle and bottom pairs, then all six segments.
+- [Phone (4a) Pro · Matrix](https://glyphbeat.com/downloads/Phone4aPro-Matrix-6.1.ogg) — four seconds of Heart followed by four seconds of Rings.
 
 Both (4a) profiles are experimental. Try the system ringtone picker. For Phone (3), select that model and export a separate OGG. Heart and Rings have been tested in the editor. Physical Glyph Matrix playback still needs verification.
 
 ## Make the eight-second Tide ringtone
 
-1. Read the [license agreement](legal/EULA.en.md). [Open the editor](https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-en) or extract the ZIP and open `GlyphBeat Studio.html` in a browser. Use Chrome on Android. Google Drive preview may only show instructions.
+1. Read the [license agreement](legal/EULA.en.md). [Open the editor](https://glyphbeat.com/editor.html#demo-en) or extract the ZIP and open `GlyphBeat Studio.html` in a browser. Use Chrome on Android. Google Drive preview may only show instructions.
 2. Choose **Nothing Phone (2)**, click **Load demo** and select the first **8 seconds**.
 3. Select **Auto → Tide**. Set **120 BPM** and a grid offset of **0 ms**. Press **Play**. The wave turns into a fill at 4 seconds and a mirror effect at 6 seconds.
 4. Click **Download OGG** and copy the exported file to `Ringtones/Compositions` on Phone (2).
