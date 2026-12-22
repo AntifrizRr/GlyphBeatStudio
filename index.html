@@ -1,30 +1,32 @@
 <!doctype html>
-<html lang="ru" data-auto-lang="true">
+<html lang="en" data-auto-lang="true">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
-<title>GlyphBeat Studio — Редактор рингтонов для Nothing Phone</title>
-<meta name="description" content="Создай рингтон с подсветкой Glyph для Nothing Phone. Открой бесплатный редактор в браузере или скачай ZIP для работы офлайн.">
+<title>GlyphBeat Studio — Free Glyph ringtone editor for Nothing Phone</title>
+<meta name="description" content="Sync Glyph lights to your music on Nothing Phone. Try a ringtone in your browser or download the free offline editor. Your audio stays on your device." data-alt-content="Создай рингтон с подсветкой Glyph для Nothing Phone. Открой бесплатный редактор в браузере или скачай ZIP для работы офлайн.">
 <meta property="og:title" content="GlyphBeat Studio — Beyond the ringtone.">
-<meta property="og:description" content="Создай рингтон для Nothing Phone. Демо в браузере и бесплатный офлайн-редактор.">
-<link rel="alternate" hreflang="ru" href="https://antifrizrr.github.io/GlyphBeatStudio/ru.html">
-<link rel="alternate" hreflang="en" href="https://antifrizrr.github.io/GlyphBeatStudio/en.html">
-<link rel="alternate" hreflang="x-default" href="https://antifrizrr.github.io/GlyphBeatStudio/">
-<link rel="canonical" href="https://antifrizrr.github.io/GlyphBeatStudio/">
+<meta property="og:description" content="Turn your music into a Glyph ringtone for Nothing Phone. Try the browser demo or download the offline editor." data-alt-content="Создай рингтон для Nothing Phone. Демо в браузере и бесплатный офлайн-редактор.">
+<link rel="alternate" hreflang="ru" href="https://glyphbeat.com/ru.html">
+<link rel="alternate" hreflang="en" href="https://glyphbeat.com/">
+<link rel="alternate" hreflang="x-default" href="https://glyphbeat.com/">
+<link rel="canonical" href="https://glyphbeat.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GlyphBeat Studio">
-<meta property="og:url" content="https://antifrizrr.github.io/GlyphBeatStudio/">
-<meta property="og:image" content="https://antifrizrr.github.io/GlyphBeatStudio/assets/poster.jpg">
-<meta property="og:image:alt" content="GlyphBeat Studio — custom ringtones for Nothing Phone (2)">
+<meta property="og:url" content="https://glyphbeat.com/">
+<meta property="og:image" content="https://glyphbeat.com/assets/poster.jpg">
+<meta property="og:image:alt" content="GlyphBeat Studio — custom ringtones for Nothing Phone (2)" data-alt-content="GlyphBeat Studio — рингтоны с подсветкой для Nothing Phone (2)">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="assets/Inter_700Bold.woff" crossorigin>
 <link rel="preload" as="image" href="assets/phone.webp">
-<link rel="stylesheet" href="style.css?v=61">
+<link rel="stylesheet" href="style.css?v=61-2">
 <script defer src="assets/samples.js"></script>
-<script defer src="app.js?v=61"></script>
-<script defer src="analytics.js?v=61" data-site="2b18aa50-27c9-469b-a6aa-5f7bdfd5d41f"></script>
+<script defer src="app.js?v=61-2"></script>
+<script defer src="analytics.js?v=61-2" data-site="2b18aa50-27c9-469b-a6aa-5f7bdfd5d41f"></script>
 </head>
 <body id="top">
 <svg class="sym" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,11 +43,11 @@
 <header>
  <div class="wrap navBar">
   <a href="#top" class="brand"><img src="assets/brand.svg" width="172" height="56" alt="GlyphBeat Studio"></a>
-  <nav id="nav"><a href="#features" data-en="Features">Возможности</a><a href="#start" data-en="Get started">Как начать</a><a href="#faq">FAQ</a></nav>
+  <nav id="nav"><a href="#features" data-en="Features" data-ru="Возможности">Features</a><a href="#start" data-en="Get started" data-ru="Как начать">Get started</a><a href="#faq">FAQ</a></nav>
   <div class="tools">
-   <div class="lang"><button lang="ru" aria-label="Русский" aria-pressed="true" data-lang="ru">RU</button><span>/</span><button lang="en" aria-label="English" aria-pressed="false" data-lang="en">EN</button></div>
+   <div class="lang"><a href="ru.html" lang="ru" hreflang="ru" aria-label="Русский" data-lang="ru">RU</a><span>/</span><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page" data-lang="en">EN</a></div>
    <a class="gh" href="https://github.com/AntifrizRr/GlyphBeatStudio" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span></a>
-   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню" data-label="Menu"><i></i><i></i></button>
+   <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="Menu" data-ru="Меню"><i></i><i></i></button>
   </div>
  </div>
 </header>
@@ -54,17 +56,17 @@
   <div class="heroRow">
    <div class="copy">
     <a class="version" href="#new61"><span></span>Beyond the ringtone.</a>
-    <h1><span data-en="Your sound.">Твой звук.</span><br><span data-en="Your light">Твой свет</span><em>.</em></h1>
-    <p data-en="Make a Glyph ringtone for your Nothing Phone. Try the demo or use your own music. Your audio stays on your device.">Создай рингтон для Nothing Phone. Настрой глифы в такт демо или своей музыке. Аудио останется на устройстве.</p>
+    <h1><span data-en="Your sound." data-ru="Твой звук.">Your sound.</span><br><span data-en="Your light" data-ru="Твой свет">Your light</span><em>.</em></h1>
+    <p data-en="Make a Glyph ringtone for your Nothing Phone. Try the demo or use your own music. Your audio stays on your device." data-ru="Создай рингтон для Nothing Phone. Настрой глифы в такт демо или своей музыке. Аудио останется на устройстве.">Make a Glyph ringtone for your Nothing Phone. Try the demo or use your own music. Your audio stays on your device.</p>
     <div class="actions">
-     <a class="btn primary launch" href="editor.html#demo-ru" rel="noreferrer"><svg><use href="#play"/></svg><span data-en="Open in browser">Открыть в браузере</span></a>
-     <a class="btn ghost zip" href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip" download><svg><use href="#download"/></svg><span data-en="Download ZIP">Скачать ZIP</span></a>
+     <a class="btn primary launch" href="editor.html#demo-en" rel="noreferrer"><svg><use href="#play"/></svg><span data-en="Open in browser" data-ru="Открыть в браузере">Open in browser</span></a>
+     <a class="btn ghost zip" href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip" download><svg><use href="#download"/></svg><span data-en="Download ZIP" data-ru="Скачать ZIP">Download ZIP</span></a>
     </div>
     <div class="subactions">
-     <button class="btn ghost" id="watch"><svg><use href="#play"/></svg><span data-en="Watch demo">Смотреть демо</span></button>
-     <a class="terms" href="https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.ru.md" rel="noopener" target="_blank" data-en="License">Лицензия</a>
+     <button class="btn ghost" id="watch"><svg><use href="#play"/></svg><span data-en="Watch demo" data-ru="Смотреть демо">Watch demo</span></button>
+     <a class="terms" href="https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.en.md" rel="noopener" target="_blank" data-en="License" data-ru="Лицензия">License</a>
     </div>
-    <div class="meta"><span data-en="Web Alpha 6.1">Web Alpha 6.1</span><i></i><span data-en="ZIP · 918 KB">ZIP · 918 КБ</span><i></i><span data-en="No sign-up">Без регистрации</span></div>
+    <div class="meta"><span data-en="Web Alpha 6.1" data-ru="Web Alpha 6.1">Web Alpha 6.1</span><i></i><span data-en="ZIP · 918 KB" data-ru="ZIP · 918 КБ">ZIP · 918 KB</span><i></i><span data-en="No sign-up" data-ru="Без регистрации">No sign-up</span></div>
    </div>
    <div class="art" aria-hidden="true">
     <div class="grid"></div>
@@ -72,100 +74,100 @@
     <div class="device"><img src="assets/phone.webp" width="940" height="1674" fetchpriority="high" alt=""><svg id="lights" viewBox="0 0 940 1674" preserveAspectRatio="none"></svg></div>
    </div>
   </div>
-  <div class="player" id="demo" role="group" aria-label="Демо рингтонов" data-label="Ringtone demos">
+  <div class="player" id="demo" role="group" aria-label="Ringtone demos" data-label="Ringtone demos" data-ru="Демо рингтонов">
    <div class="current"><canvas width="192" height="192" id="cover" aria-hidden="true"></canvas>
     <div><div class="song" aria-live="polite" id="title">Tide</div><div class="model">Nothing Phone (2)</div></div>
    </div>
    <div class="transport">
-    <button id="prev" aria-label="Предыдущий рингтон" data-label="Previous ringtone"><svg><use href="#next"/></svg></button>
-    <button id="toggle" aria-label="Слушать рингтон" data-label="Play ringtone"><svg><use href="#play"/></svg></button>
-    <button id="nextTrack" aria-label="Следующий рингтон" data-label="Next ringtone"><svg><use href="#next"/></svg></button>
+    <button id="prev" aria-label="Previous ringtone" data-label="Previous ringtone" data-ru="Предыдущий рингтон"><svg><use href="#next"/></svg></button>
+    <button id="toggle" aria-label="Play ringtone" data-label="Play ringtone" data-ru="Слушать рингтон"><svg><use href="#play"/></svg></button>
+    <button id="nextTrack" aria-label="Next ringtone" data-label="Next ringtone" data-ru="Следующий рингтон"><svg><use href="#next"/></svg></button>
    </div>
    <div class="progress">
-    <div class="timeline"><canvas id="wave" aria-hidden="true"></canvas><input id="position" type="range" min="0" max="8" value="0" step="0.01" aria-label="Позиция воспроизведения" data-label="Playback position"></div>
+    <div class="timeline"><canvas id="wave" aria-hidden="true"></canvas><input id="position" type="range" min="0" max="8" value="0" step="0.01" aria-label="Playback position" data-label="Playback position" data-ru="Позиция воспроизведения"></div>
     <span class="time"><b id="elapsed">0:00</b> / <span id="total">0:08</span></span>
    </div>
    <div class="options">
-    <button id="volumeBtn" aria-label="Выключить звук" data-label="Mute"><svg><use href="#volume"/></svg></button>
-    <a id="saveTrack" href="assets/Tide.ogg" download="Phone2-Tide-6.ogg" aria-label="Скачать рингтон для Phone (2) в OGG" data-label="Download Phone (2) ringtone as OGG"><svg><use href="#download"/></svg></a>
+    <button id="volumeBtn" aria-label="Mute" data-label="Mute" data-ru="Выключить звук"><svg><use href="#volume"/></svg></button>
+    <a id="saveTrack" href="assets/Tide.ogg" download="Phone2-Tide-6.ogg" aria-label="Download Phone (2) ringtone as OGG" data-label="Download Phone (2) ringtone as OGG" data-ru="Скачать рингтон для Phone (2) в OGG"><svg><use href="#download"/></svg></a>
    </div>
    <audio id="audio" preload="none"></audio>
    <span role="status" id="error" hidden></span>
   </div>
  </section>
  <section class="wrap block" id="features">
-  <div class="sectionTitle"><div class="eyebrow" data-en="Inside the editor">Возможности</div>
-   <h2><span data-en="From a beat to a flash">От бита до вспышки</span><em>.</em></h2>
+  <div class="sectionTitle"><div class="eyebrow" data-en="Inside the editor" data-ru="Возможности">Inside the editor</div>
+   <h2><span data-en="From a beat to a flash" data-ru="От бита до вспышки">From a beat to a flash</span><em>.</em></h2>
   </div>
   <div class="detailsGrid">
    <div class="switches">
-    <div class="choice chosen"><button aria-expanded="true" aria-controls="clip"><span data-en="Loop your favorite part">Зацикли фрагмент</span><i></i></button>
-     <p id="clip" data-en="Pick a few seconds of a local track and play them on repeat. Detect the tempo or tap along to set it yourself.">Выбери несколько секунд трека и включи повтор. Редактор определит темп автоматически, а ты сможешь уточнить его в такт музыке.</p></div>
-    <div class="choice"><button aria-expanded="false" aria-controls="mix"><span data-en="Mix the light zones">Настрой зоны подсветки</span><i></i></button>
-     <p id="mix" hidden data-en="Let the bass light up the cameras, the highs animate the ring and the beat drive the USB strip. Each group has its own brightness control.">Пусть камеры реагируют на бас, кольцо — на высокие частоты, а полоска у USB — на удары. Яркость каждой группы регулируется отдельно.</p></div>
-    <div class="choice"><button aria-expanded="false" aria-controls="seq"><span data-en="Layer your own flashes">Расставь акценты</span><i></i></button>
-     <p id="seq" hidden data-en="Start with one of six presets. Layer manual flashes on top with the step sequencer or place them precisely on the timeline.">Выбери один из шести пресетов. Добавь к эффекту свои вспышки по шагам в секвенсоре или расставь их вручную на таймлайне.</p></div>
+    <div class="choice chosen"><button aria-expanded="true" aria-controls="clip"><span data-en="Loop your favorite part" data-ru="Зацикли фрагмент">Loop your favorite part</span><i></i></button>
+     <p id="clip" data-en="Pick a few seconds of a local track and play them on repeat. Detect the tempo or tap along to set it yourself." data-ru="Выбери несколько секунд трека и включи повтор. Редактор определит темп автоматически, а ты сможешь уточнить его в такт музыке.">Pick a few seconds of a local track and play them on repeat. Detect the tempo or tap along to set it yourself.</p></div>
+    <div class="choice"><button aria-expanded="false" aria-controls="mix"><span data-en="Mix the light zones" data-ru="Настрой зоны подсветки">Mix the light zones</span><i></i></button>
+     <p id="mix" hidden data-en="Let the bass light up the cameras, the highs animate the ring and the beat drive the USB strip. Each group has its own brightness control." data-ru="Пусть камеры реагируют на бас, кольцо — на высокие частоты, а полоска у USB — на удары. Яркость каждой группы регулируется отдельно.">Let the bass light up the cameras, the highs animate the ring and the beat drive the USB strip. Each group has its own brightness control.</p></div>
+    <div class="choice"><button aria-expanded="false" aria-controls="seq"><span data-en="Layer your own flashes" data-ru="Расставь акценты">Layer your own flashes</span><i></i></button>
+     <p id="seq" hidden data-en="Start with one of six presets. Layer manual flashes on top with the step sequencer or place them precisely on the timeline." data-ru="Выбери один из шести пресетов. Добавь к эффекту свои вспышки по шагам в секвенсоре или расставь их вручную на таймлайне.">Start with one of six presets. Layer manual flashes on top with the step sequencer or place them precisely on the timeline.</p></div>
    </div>
    <div class="scene" aria-hidden="true">
     <div class="screen">
-     <div class="readout"><strong data-en="Audio clip">Фрагмент трека</strong><small>120 BPM</small></div>
+     <div class="readout"><strong data-en="Audio clip" data-ru="Фрагмент трека">Audio clip</strong><small>120 BPM</small></div>
      <div class="clipWave"><canvas id="clipWave" width="1090" height="220"></canvas><span></span></div>
      <div class="ruler"><span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span><span>0:08</span></div>
     </div>
     <div class="screen" hidden>
-     <div class="readout"><strong data-en="Group mixer">Микшер групп</strong><small>Phone (2)</small></div>
-     <div class="fader"><span data-en="Cameras">Камеры</span><span data-en="Bass">Бас</span><i style="--vol:100%"></i><b>100%</b></div>
-     <div class="fader"><span data-en="Ring">Кольцо</span><span data-en="Highs">Верхи</span><i style="--vol:80%"></i><b>80%</b></div>
-     <div class="fader"><span data-en="USB strip">Полоска USB</span><span data-en="Beats">Удары</span><i style="--vol:60%"></i><b>60%</b></div>
+     <div class="readout"><strong data-en="Group mixer" data-ru="Микшер групп">Group mixer</strong><small>Phone (2)</small></div>
+     <div class="fader"><span data-en="Cameras" data-ru="Камеры">Cameras</span><span data-en="Bass" data-ru="Бас">Bass</span><i style="--vol:100%"></i><b>100%</b></div>
+     <div class="fader"><span data-en="Ring" data-ru="Кольцо">Ring</span><span data-en="Highs" data-ru="Верхи">Highs</span><i style="--vol:80%"></i><b>80%</b></div>
+     <div class="fader"><span data-en="USB strip" data-ru="Полоска USB">USB strip</span><span data-en="Beats" data-ru="Удары">Beats</span><i style="--vol:60%"></i><b>60%</b></div>
     </div>
     <div class="screen" hidden>
-     <div class="readout"><strong data-en="Step sequencer">Секвенсор</strong><small>4 / 4</small></div>
-     <div id="steps"><span data-en="Cameras">Камеры</span><span data-en="Ring">Кольцо</span><span>USB</span></div>
+     <div class="readout"><strong data-en="Step sequencer" data-ru="Секвенсор">Step sequencer</strong><small>4 / 4</small></div>
+     <div id="steps"><span data-en="Cameras" data-ru="Камеры">Cameras</span><span data-en="Ring" data-ru="Кольцо">Ring</span><span>USB</span></div>
     </div>
    </div>
   </div>
  </section>
  <section id="start" class="wrap block">
-  <div class="sectionTitle"><div class="eyebrow" data-en="Get started">Как начать</div>
-   <h2><span data-en="Make your first ringtone">Твой первый рингтон</span><em>.</em></h2>
+  <div class="sectionTitle"><div class="eyebrow" data-en="Get started" data-ru="Как начать">Get started</div>
+   <h2><span data-en="Make your first ringtone" data-ru="Твой первый рингтон">Make your first ringtone</span><em>.</em></h2>
   </div>
   <div class="startGrid">
-   <figure><video preload="none" controls playsinline poster="assets/call.jpg" id="call" src="assets/call.mp4" aria-label="Запись входящего звонка" data-label="Incoming call recording"></video>
-    <figcaption data-en="Real incoming call on Nothing Phone (2) · Alpha 5.1">Входящий звонок на реальном Nothing Phone (2) · Alpha 5.1</figcaption>
+   <figure><video preload="none" controls playsinline poster="assets/call.jpg" id="call" src="assets/call.mp4" aria-label="Incoming call recording" data-label="Incoming call recording" data-ru="Запись входящего звонка"></video>
+    <figcaption data-en="Real incoming call on Nothing Phone (2) · Alpha 5.1" data-ru="Входящий звонок на реальном Nothing Phone (2) · Alpha 5.1">Real incoming call on Nothing Phone (2) · Alpha 5.1</figcaption>
    </figure>
    <div class="guide">
-    <h3 data-en="Open the editor">Запусти редактор</h3>
-    <p><a class="launch" href="editor.html#demo-ru" rel="noreferrer" data-en="Open the demo">Открой демо</a><span data-en=" or work offline. "> или работай офлайн. </span><a class="zip" href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip" download data-en="Download the ZIP">Скачай ZIP</a><span data-en=", extract it and read the license. Open "> и распакуй архив. Прочитай лицензию и открой </span><code>GlyphBeat Studio.html</code><span data-en=" in a browser. Use Chrome on Android."> в браузере. На Android используй Chrome.</span></p>
-    <h3 data-en="Try Tide">Попробуй «Прилив»</h3>
-    <p data-en="Select Phone (2), choose Load demo and select the first eight seconds. Under Auto, pick Tide and set the tempo to 120 BPM. Press Play.">Выбери Phone (2), нажми «Загрузить демо» и выдели первые восемь секунд. В режиме «Авто» выбери «Прилив», задай 120 BPM и нажми «Слушать».</p>
-    <h3 data-en="Set it as your ringtone">Поставь на звонок</h3>
-    <p><span data-en="Export the OGG and copy it to ">Сохрани OGG и скопируй его в </span><code>Ringtones/Compositions</code><span data-en=" on your Phone (2). Open the library in Glyph Composer, preview the track and set it as your ringtone."> на Phone (2). Открой библиотеку Glyph Composer, проверь подсветку и назначь мелодию звонка.</span></p>
+    <h3 data-en="Open the editor" data-ru="Запусти редактор">Open the editor</h3>
+    <p><a class="launch" href="editor.html#demo-en" rel="noreferrer" data-en="Open the demo" data-ru="Открой демо">Open the demo</a><span data-en=" or work offline. " data-ru=" или работай офлайн. "> or work offline. </span><a class="zip" href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/download/v3.0-alpha.6.1/GlyphBeat-Studio-Web-Alpha-6.1-public.zip" download data-en="Download the ZIP" data-ru="Скачай ZIP">Download the ZIP</a><span data-en=", extract it and read the license. Open " data-ru=" и распакуй архив. Прочитай лицензию и открой ">, extract it and read the license. Open </span><code>GlyphBeat Studio.html</code><span data-en=" in a browser. Use Chrome on Android." data-ru=" в браузере. На Android используй Chrome."> in a browser. Use Chrome on Android.</span></p>
+    <h3 data-en="Try Tide" data-ru="Попробуй «Прилив»">Try Tide</h3>
+    <p data-en="Select Phone (2), choose Load demo and select the first eight seconds. Under Auto, pick Tide and set the tempo to 120 BPM. Press Play." data-ru="Выбери Phone (2), нажми «Загрузить демо» и выдели первые восемь секунд. В режиме «Авто» выбери «Прилив», задай 120 BPM и нажми «Слушать».">Select Phone (2), choose Load demo and select the first eight seconds. Under Auto, pick Tide and set the tempo to 120 BPM. Press Play.</p>
+    <h3 data-en="Set it as your ringtone" data-ru="Поставь на звонок">Set it as your ringtone</h3>
+    <p><span data-en="Export the OGG and copy it to " data-ru="Сохрани OGG и скопируй его в ">Export the OGG and copy it to </span><code>Ringtones/Compositions</code><span data-en=" on your Phone (2). Open the library in Glyph Composer, preview the track and set it as your ringtone." data-ru=" на Phone (2). Открой библиотеку Glyph Composer, проверь подсветку и назначь мелодию звонка."> on your Phone (2). Open the library in Glyph Composer, preview the track and set it as your ringtone.</span></p>
    </div>
   </div>
  </section>
  <section id="faq" class="wrap block faq">
-  <div class="sectionTitle"><div class="eyebrow">FAQ</div><h2><span data-en="Questions">Вопросы</span><em>.</em></h2></div>
+  <div class="sectionTitle"><div class="eyebrow">FAQ</div><h2><span data-en="Questions" data-ru="Вопросы">Questions</span><em>.</em></h2></div>
   <div class="questions">
-   <details id="new61"><summary data-en="What’s new in Web Alpha 6.1?">Что нового в Web Alpha 6.1?</summary>
-    <p data-en="Zoom in and boost faint flashes in the preview without changing the exported brightness. Try Heart or Rings on the Phone (3) or (4a) Pro layout. After export, follow the on-screen instructions for your phone.">Приблизь схему и усиль слабые вспышки в предпросмотре. Яркость в файле останется прежней. На схемах Phone (3) и (4a) Pro попробуй «Сердце» и «Кольца». После экспорта появится инструкция для твоей модели.</p></details>
-   <details><summary data-en="Which 8-second OGG fits my phone?">Какой тестовый OGG подходит моему телефону?</summary>
-    <p><a href="downloads/Phone2-Contrast-6.1.ogg" download data-en="Phone (2) · Contrast">Phone (2) · Контраст</a><span data-en=" — cameras, diagonal, ring, USB strip and dot. Four passes get brighter. Import into Glyph Composer."> — камеры, диагональ, кольцо, полоска и точка USB. Четыре повтора с нарастанием яркости. Открой в Glyph Composer.</span></p>
-    <p><a href="downloads/Phone4a-Bar-6.1.ogg" download data-en="Phone (4a) · Bar">Phone (4a) · Полоска</a><span data-en=" — top, middle and bottom pairs, then all six segments."> — верхняя, средняя и нижняя пары, затем все шесть сегментов.</span></p>
-    <p><a href="downloads/Phone4aPro-Matrix-6.1.ogg" download data-en="Phone (4a) Pro · Matrix">Phone (4a) Pro · Матрица</a><span data-en=" — four seconds of Heart, then four seconds of Rings."> — четыре секунды сердца и четыре секунды колец.</span></p>
-    <p data-en="Both (4a) profiles are experimental. Try the system ringtone picker. For Phone (3), export a separate OGG with that model selected. Matrix animations have been tested in the editor only.">Оба профиля (4a) экспериментальные. Используй системный выбор мелодии. Для Phone (3) выбери его в редакторе и сделай отдельный экспорт. Анимации Matrix проверены только в редакторе.</p></details>
-   <details><summary data-en="Which Nothing phones are supported?">Какие модели Nothing поддерживаются?</summary>
-    <p data-en="On Phone (2), we imported the 6.1 Contrast sample and a custom ringtone. Both played with audio and lights in Glyph Composer and during incoming calls with the screen locked. The Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) and (4a) Pro profiles are experimental. Results can vary by Nothing OS version.">На Phone (2) импортировали тест «Контраст» и собственный рингтон из 6.1. У обоих работали звук и подсветка в Glyph Composer и при звонке на заблокированный телефон. Профили Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) и (4a) Pro экспериментальные. Результат зависит от версии Nothing OS.</p>
-    <p><a href="https://github.com/AntifrizRr/GlyphBeatStudio/issues/new?template=device-test.yml" target="_blank" rel="noopener" data-en="Share a device test on GitHub">Рассказать о проверке на GitHub</a></p></details>
-   <details><summary data-en="Can I try a ringtone without the editor?">Можно попробовать рингтон без редактора?</summary>
-    <p><a href="assets/Tide.ogg" download="Phone2-Tide-6.ogg" data-en="Download Tide for Phone (2)">Скачай «Прилив» для Phone (2)</a><span data-en=" or use the download icon in the player. Copy the OGG to "> или нажми значок скачивания в плеере. Перенеси OGG в папку </span><code>Ringtones/Compositions</code><span data-en=" and open the library in Glyph Composer. The lights on the page are a simulation."> и открой библиотеку в Glyph Composer. Подсветка на сайте — имитация.</span></p></details>
-   <details><summary data-en="Is the editor free? Do I need an APK?">Редактор бесплатный? Нужен APK?</summary>
-    <p data-en="The Web Alpha is free for personal use. Open it here or extract the ZIP for offline use. No account or APK is required.">Web Alpha бесплатна для личного использования. Запусти редактор с сайта или распакуй ZIP для работы офлайн. Устанавливать APK и создавать аккаунт не нужно.</p></details>
-   <details><summary data-en="Where does my music go?">Куда загружается моя музыка?</summary>
-    <p data-en="The editor processes your audio locally and works offline. Save the project as JSON and keep the original track. You need both files to resume work on another device.">Редактор обрабатывает аудио на твоём устройстве и работает без интернета. Сохрани проект в JSON и оставь исходный трек. Оба файла понадобятся, чтобы продолжить работу на другом устройстве.</p></details>
-   <details><summary data-en="What does this website measure?">Что измеряет этот сайт?</summary>
-    <p data-en="We use Umami Cloud (EU) to count visits, traffic sources, demo plays and clicks on links and downloads. The site respects Do Not Track and Global Privacy Control. The editor has no analytics, online or offline. Your music stays on your device.">С помощью Umami Cloud (ЕС) мы считаем посещения, запуски демо, переходы по ссылкам и нажатия на кнопки скачивания. Смотрим, откуда приходят посетители. Сайт учитывает настройки Do Not Track и Global Privacy Control. В самом редакторе аналитики нет. Твоя музыка остаётся на устройстве.</p></details>
-   <details><summary data-en="Why do I only see instructions on Android?">Почему на Android вижу только инструкцию?</summary>
-    <p data-en="Google Drive preview may show only the startup message. Download the ZIP, extract it in Files, then open GlyphBeat Studio.html directly in Chrome.">В предпросмотре Google Диска может появиться только подсказка по запуску. Скачай ZIP, распакуй его через «Файлы» и открой GlyphBeat Studio.html прямо в Chrome.</p></details>
+   <details id="new61"><summary data-en="What’s new in Web Alpha 6.1?" data-ru="Что нового в Web Alpha 6.1?">What’s new in Web Alpha 6.1?</summary>
+    <p data-en="Zoom in and boost faint flashes in the preview without changing the exported brightness. Try Heart or Rings on the Phone (3) or (4a) Pro layout. After export, follow the on-screen instructions for your phone." data-ru="Приблизь схему и усиль слабые вспышки в предпросмотре. Яркость в файле останется прежней. На схемах Phone (3) и (4a) Pro попробуй «Сердце» и «Кольца». После экспорта появится инструкция для твоей модели.">Zoom in and boost faint flashes in the preview without changing the exported brightness. Try Heart or Rings on the Phone (3) or (4a) Pro layout. After export, follow the on-screen instructions for your phone.</p></details>
+   <details><summary data-en="Which 8-second OGG fits my phone?" data-ru="Какой тестовый OGG подходит моему телефону?">Which 8-second OGG fits my phone?</summary>
+    <p><a href="downloads/Phone2-Contrast-6.1.ogg" download data-en="Phone (2) · Contrast" data-ru="Phone (2) · Контраст">Phone (2) · Contrast</a><span data-en=" — cameras, diagonal, ring, USB strip and dot. Four passes get brighter. Import into Glyph Composer." data-ru=" — камеры, диагональ, кольцо, полоска и точка USB. Четыре повтора с нарастанием яркости. Открой в Glyph Composer."> — cameras, diagonal, ring, USB strip and dot. Four passes get brighter. Import into Glyph Composer.</span></p>
+    <p><a href="downloads/Phone4a-Bar-6.1.ogg" download data-en="Phone (4a) · Bar" data-ru="Phone (4a) · Полоска">Phone (4a) · Bar</a><span data-en=" — top, middle and bottom pairs, then all six segments." data-ru=" — верхняя, средняя и нижняя пары, затем все шесть сегментов."> — top, middle and bottom pairs, then all six segments.</span></p>
+    <p><a href="downloads/Phone4aPro-Matrix-6.1.ogg" download data-en="Phone (4a) Pro · Matrix" data-ru="Phone (4a) Pro · Матрица">Phone (4a) Pro · Matrix</a><span data-en=" — four seconds of Heart, then four seconds of Rings." data-ru=" — четыре секунды сердца и четыре секунды колец."> — four seconds of Heart, then four seconds of Rings.</span></p>
+    <p data-en="Both (4a) profiles are experimental. Try the system ringtone picker. For Phone (3), export a separate OGG with that model selected. Matrix animations have been tested in the editor only." data-ru="Оба профиля (4a) экспериментальные. Используй системный выбор мелодии. Для Phone (3) выбери его в редакторе и сделай отдельный экспорт. Анимации Matrix проверены только в редакторе.">Both (4a) profiles are experimental. Try the system ringtone picker. For Phone (3), export a separate OGG with that model selected. Matrix animations have been tested in the editor only.</p></details>
+   <details><summary data-en="Which Nothing phones are supported?" data-ru="Какие модели Nothing поддерживаются?">Which Nothing phones are supported?</summary>
+    <p data-en="On Phone (2), we imported the 6.1 Contrast sample and a custom ringtone. Both played with audio and lights in Glyph Composer and during incoming calls with the screen locked. The Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) and (4a) Pro profiles are experimental. Results can vary by Nothing OS version." data-ru="На Phone (2) импортировали тест «Контраст» и собственный рингтон из 6.1. У обоих работали звук и подсветка в Glyph Composer и при звонке на заблокированный телефон. Профили Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) и (4a) Pro экспериментальные. Результат зависит от версии Nothing OS.">On Phone (2), we imported the 6.1 Contrast sample and a custom ringtone. Both played with audio and lights in Glyph Composer and during incoming calls with the screen locked. The Phone (1), (2a), (2a) Plus, (3a), (3a) Pro, (3), (4a) and (4a) Pro profiles are experimental. Results can vary by Nothing OS version.</p>
+    <p><a href="https://github.com/AntifrizRr/GlyphBeatStudio/issues/new?template=device-test.yml" target="_blank" rel="noopener" data-en="Share a device test on GitHub" data-ru="Рассказать о проверке на GitHub">Share a device test on GitHub</a></p></details>
+   <details><summary data-en="Can I try a ringtone without the editor?" data-ru="Можно попробовать рингтон без редактора?">Can I try a ringtone without the editor?</summary>
+    <p><a href="assets/Tide.ogg" download="Phone2-Tide-6.ogg" data-en="Download Tide for Phone (2)" data-ru="Скачай «Прилив» для Phone (2)">Download Tide for Phone (2)</a><span data-en=" or use the download icon in the player. Copy the OGG to " data-ru=" или нажми значок скачивания в плеере. Перенеси OGG в папку "> or use the download icon in the player. Copy the OGG to </span><code>Ringtones/Compositions</code><span data-en=" and open the library in Glyph Composer. The lights on the page are a simulation." data-ru=" и открой библиотеку в Glyph Composer. Подсветка на сайте — имитация."> and open the library in Glyph Composer. The lights on the page are a simulation.</span></p></details>
+   <details><summary data-en="Is the editor free? Do I need an APK?" data-ru="Редактор бесплатный? Нужен APK?">Is the editor free? Do I need an APK?</summary>
+    <p data-en="The Web Alpha is free for personal use. Open it here or extract the ZIP for offline use. No account or APK is required." data-ru="Web Alpha бесплатна для личного использования. Запусти редактор с сайта или распакуй ZIP для работы офлайн. Устанавливать APK и создавать аккаунт не нужно.">The Web Alpha is free for personal use. Open it here or extract the ZIP for offline use. No account or APK is required.</p></details>
+   <details><summary data-en="Where does my music go?" data-ru="Куда загружается моя музыка?">Where does my music go?</summary>
+    <p data-en="The editor processes your audio locally and works offline. Save the project as JSON and keep the original track. You need both files to resume work on another device." data-ru="Редактор обрабатывает аудио на твоём устройстве и работает без интернета. Сохрани проект в JSON и оставь исходный трек. Оба файла понадобятся, чтобы продолжить работу на другом устройстве.">The editor processes your audio locally and works offline. Save the project as JSON and keep the original track. You need both files to resume work on another device.</p></details>
+   <details><summary data-en="What does this website measure?" data-ru="Что измеряет этот сайт?">What does this website measure?</summary>
+    <p data-en="We use Umami Cloud (EU) to count visits, traffic sources, demo plays and clicks on links and downloads. The site respects Do Not Track and Global Privacy Control. The editor has no analytics, online or offline. Your music stays on your device." data-ru="С помощью Umami Cloud (ЕС) мы считаем посещения, запуски демо, переходы по ссылкам и нажатия на кнопки скачивания. Смотрим, откуда приходят посетители. Сайт учитывает настройки Do Not Track и Global Privacy Control. В самом редакторе аналитики нет. Твоя музыка остаётся на устройстве.">We use Umami Cloud (EU) to count visits, traffic sources, demo plays and clicks on links and downloads. The site respects Do Not Track and Global Privacy Control. The editor has no analytics, online or offline. Your music stays on your device.</p></details>
+   <details><summary data-en="Why do I only see instructions on Android?" data-ru="Почему на Android вижу только инструкцию?">Why do I only see instructions on Android?</summary>
+    <p data-en="Google Drive preview may show only the startup message. Download the ZIP, extract it in Files, then open GlyphBeat Studio.html directly in Chrome." data-ru="В предпросмотре Google Диска может появиться только подсказка по запуску. Скачай ZIP, распакуй его через «Файлы» и открой GlyphBeat Studio.html прямо в Chrome.">Google Drive preview may show only the startup message. Download the ZIP, extract it in Files, then open GlyphBeat Studio.html directly in Chrome.</p></details>
   </div>
  </section>
 </main>
@@ -173,18 +175,18 @@
  <div class="wrap">
   <div class="foot"><a class="brand" href="#top"><img src="assets/brand.svg" width="172" height="56" alt="GlyphBeat Studio"></a>
    <div class="social"><a href="https://github.com/AntifrizRr/GlyphBeatStudio" target="_blank" rel="noopener">GitHub</a><a href="https://www.youtube.com/@GlyphBeatStudio" target="_blank" rel="noopener">YouTube</a><a href="https://t.me/GlyphBeatStudio" target="_blank" rel="noopener">Telegram</a></div>
-   <a class="boost" href="https://boosty.to/glyphbeatstudio" target="_blank" rel="noopener"><svg><use href="#heart"/></svg><span data-en="Support on Boosty">Поддержать на Boosty</span></a>
+   <a class="boost" href="https://boosty.to/glyphbeatstudio" target="_blank" rel="noopener"><svg><use href="#heart"/></svg><span data-en="Support on Boosty" data-ru="Поддержать на Boosty">Support on Boosty</span></a>
   </div>
-  <div class="fine"><span data-en="© 2026 GlyphBeat Studio. An independent project, unaffiliated with Nothing.">© 2026 GlyphBeat Studio. Независимый проект, не связан с компанией Nothing.</span>
+  <div class="fine"><span data-en="© 2026 GlyphBeat Studio. An independent project, unaffiliated with Nothing." data-ru="© 2026 GlyphBeat Studio. Независимый проект, не связан с компанией Nothing.">© 2026 GlyphBeat Studio. An independent project, unaffiliated with Nothing.</span>
   <a href="https://github.com/AntifrizRr/GlyphBeatStudio/releases/tag/v3.0-alpha.6.1" target="_blank" rel="noopener">Web Alpha 6.1 · SHA-256</a>
-  <a id="license" href="https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.ru.md" target="_blank" rel="noopener" data-en="License agreement">Лицензионное соглашение</a></div>
+  <a id="license" href="https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.en.md" target="_blank" rel="noopener" data-en="License agreement" data-ru="Лицензионное соглашение">License agreement</a></div>
  </div>
 </footer>
-<aside id="after" hidden role="status"><div><strong data-en="After downloading">После скачивания</strong><p><span data-en="Extract the ZIP and open ">Распакуй ZIP и открой </span><code>GlyphBeat Studio.html</code><span data-en=" in your browser."> в браузере.</span></p><a href="#start" data-en="Quick start">Инструкция</a><a href="downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip" download data-en="Backup link">Запасная ссылка</a></div><button aria-label="Закрыть подсказку" data-label="Dismiss tip"><svg><use href="#close"/></svg></button></aside>
-<dialog id="cinema" aria-label="Демонстрация редактора" data-label="Editor demo">
- <div class="modalBar"><strong>GlyphBeat Studio</strong><button aria-label="Закрыть" data-label="Close" id="dismiss"><svg><use href="#close"/></svg></button></div>
- <video controls playsinline preload="none" poster="assets/poster.jpg" id="film" src="assets/studio.mp4"><track kind="subtitles" src="assets/promo.ru.vtt" srclang="ru" label="Русский"></video>
- <a class="backup" href="https://youtu.be/kvOtjghzMZU" target="_blank" rel="noopener" data-en="Watch on YouTube">Смотреть на YouTube</a>
+<aside id="after" hidden role="status"><div><strong data-en="After downloading" data-ru="После скачивания">After downloading</strong><p><span data-en="Extract the ZIP and open " data-ru="Распакуй ZIP и открой ">Extract the ZIP and open </span><code>GlyphBeat Studio.html</code><span data-en=" in your browser." data-ru=" в браузере."> in your browser.</span></p><a href="#start" data-en="Quick start" data-ru="Инструкция">Quick start</a><a href="downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip" download data-en="Backup link" data-ru="Запасная ссылка">Backup link</a></div><button aria-label="Dismiss tip" data-label="Dismiss tip" data-ru="Закрыть подсказку"><svg><use href="#close"/></svg></button></aside>
+<dialog id="cinema" aria-label="Editor demo" data-label="Editor demo" data-ru="Демонстрация редактора">
+ <div class="modalBar"><strong>GlyphBeat Studio</strong><button aria-label="Close" data-label="Close" id="dismiss" data-ru="Закрыть"><svg><use href="#close"/></svg></button></div>
+ <video controls playsinline preload="none" poster="assets/poster.jpg" id="film" src="assets/studio.mp4"><track kind="subtitles" src="assets/promo.ru.vtt" srclang="ru" label="Русский"></track></video>
+ <a class="backup" href="https://youtu.be/kvOtjghzMZU" target="_blank" rel="noopener" data-en="Watch on YouTube" data-ru="Смотреть на YouTube">Watch on YouTube</a>
 </dialog>
 </body>
 </html>

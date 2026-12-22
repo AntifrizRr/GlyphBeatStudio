@@ -11,7 +11,10 @@ const translations=$$('[data-en],[data-label]').map(el=>({el,ru:el.dataset.ru??e
 let en=false, song=0, frames='', peaks=[], raf=0;
 const time=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
 const label=(e,txt)=>{e.setAttribute('aria-label',txt);e.title=txt};
+const sourceLanguage=document.documentElement.lang;
+const descriptions=$$('meta[data-alt-content]').map(tag=>({tag,original:tag.content}));
 function setLanguage(code){
+ for(const {tag,original} of descriptions)tag.content=code===sourceLanguage?original:tag.dataset.altContent;
  en=code==='en';
  document.documentElement.lang=code;
  $$('.launch').forEach(el=>el.href='editor.html#demo-'+code);
@@ -21,7 +24,11 @@ function setLanguage(code){
    if(el.dataset.label) label(el,en?el.dataset.label:ru);
    else el.firstChild.nodeValue=en?el.dataset.en:ru;
  }
- $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(code===b.dataset.lang)));
+ $$('[data-lang]').forEach(link=>{
+   if(link.dataset.lang===code)link.setAttribute('aria-current','page');
+   else link.removeAttribute('aria-current');
+ });
+ syncLanguageURL(code);
  $('#license').href='https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.'+code+'.md';
  if(film.textTracks.length)film.textTracks[0].mode=en?'disabled':'showing';
  updateLabels();
@@ -32,13 +39,35 @@ function updateLabels(){
  label(volume,audio.muted?(en?'Unmute':'Включить звук'):(en?'Mute':'Выключить звук'));
  $('#error').textContent=en?'Playback unavailable. You can download the OGG.':'Не удалось начать воспроизведение. Можно скачать OGG.';
 }
-$$('[data-lang]').forEach(btn=>btn.onclick=()=>{
- const code=btn.dataset.lang;
+// Keep shared links, campaign tags and section anchors when changing language.
+function syncLanguageURL(code){
+ const canonical=$('link[rel="alternate"][hreflang="'+code+'"]').href;
+ $('link[rel="canonical"]').href=canonical;
+ $('meta[property="og:url"]').content=canonical;
+ $('meta[property="og:locale"]').content=en?'en_US':'ru_RU';
+ $('meta[property="og:locale:alternate"]').content=en?'ru_RU':'en_US';
+ const current=new URL(location.href);
+ if(current.searchParams.has('lang'))current.searchParams.delete('lang');
+ const languageLinks=$$('[data-lang]');
+ for(const link of languageLinks){
+   const target=new URL(link.dataset.lang==='ru'?'ru.html':'./',current);
+   target.search=current.search;
+   target.hash=current.hash;
+   link.href=target.href;
+   if(link.dataset.lang===code && location.protocol!=='file:' && target.href!==location.href){
+     history.replaceState(history.state,'',target.href);
+   }
+ }
+}
+$$('[data-lang]').forEach(link=>link.addEventListener('click',event=>{
+ if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const code=link.dataset.lang;
  setLanguage(code);
- const url=new URL(location.href);url.searchParams.set('lang',code);
- history.replaceState(null,'',url);try{localStorage.setItem('glyphbeat-lang',code)}catch{}
+ try{localStorage.setItem('glyphbeat-lang',code)}catch{}
  closeMenu();
-});
+}));
+window.addEventListener('hashchange',()=>syncLanguageURL(document.documentElement.lang));
 const menu=$('#menu'),nav=$('#nav');
 function closeMenu(){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}
 menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));

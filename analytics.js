@@ -3,8 +3,9 @@
   'use strict';
   const tag = document.currentScript;
   const website = tag.dataset.site;
-  const domain = 'antifrizrr.github.io';
-  if (location.hostname !== domain || !location.pathname.startsWith('/GlyphBeatStudio/') || !website ||
+  const domain = 'glyphbeat.com';
+  const landingPaths = ['/', '/index.html', '/en.html', '/ru.html'];
+  if (location.hostname !== domain || !landingPaths.includes(location.pathname) || !website ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
 
   // Keep campaign attribution, never arbitrary URL parameters or referral paths.
