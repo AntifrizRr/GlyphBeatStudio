@@ -2,13 +2,13 @@
 
 [English](#english) · [Русский](#русский) · [GitHub Releases](https://github.com/AntifrizRr/GlyphBeatStudio/releases)
 
-**21 December 2026 · Pre-release** · [GlyphBeat-Studio-Web-Alpha-6.1-public.zip](https://antifrizrr.github.io/GlyphBeatStudio/downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip) · 939,560 bytes
+**21 December 2026 · Pre-release** · [GlyphBeat-Studio-Web-Alpha-6.1-public.zip](https://glyphbeat.com/downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip) · 939,560 bytes
 
 SHA-256 `e05506101b288d892bddf5b07095f4d4c0f87d5e2d9fdc8799e67376240f3acc`
 
 ## English
 
-[Open the editor](https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-en) with the built-in demo, or extract the ZIP for offline editing. To move a project between the two, keep both the project JSON and the original track.
+[Open the editor](https://glyphbeat.com/editor.html#demo-en) with the built-in demo, or extract the ZIP for offline editing. To move a project between the two, keep both the project JSON and the original track.
 
 - Zoom in on the phone and make faint flashes easier to see. Boost preview leaves exported brightness intact.
 - Add Heart and Rings on Phone (3) and Phone (4a) Pro, including in effect cycles.
@@ -18,7 +18,7 @@ On Phone (2), both Contrast and a custom export passed import, Glyph Composer pl
 
 ## Русский
 
-[Открыть редактор](https://antifrizrr.github.io/GlyphBeatStudio/editor.html#demo-ru) можно со встроенным демо. Для работы офлайн распакуйте ZIP. При переносе между версиями сохраните проект в JSON и исходный трек.
+[Открыть редактор](https://glyphbeat.com/editor.html#demo-ru) можно со встроенным демо. Для работы офлайн распакуйте ZIP. При переносе между версиями сохраните проект в JSON и исходный трек.
 
 - В предпросмотре можно приблизить схему и усилить слабые вспышки. Яркость в OGG останется прежней.
 - Для Phone (3) и Phone (4a) Pro добавили «Сердце» и «Кольца». Их можно включать в циклы эффектов.
