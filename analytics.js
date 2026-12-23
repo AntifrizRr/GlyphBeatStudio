@@ -1,11 +1,12 @@
-// Landing page only. The downloadable editor contains no tracker.
+// Public landing pages and online editor. The downloadable editor contains no tracker.
 (() => {
   'use strict';
   const tag = document.currentScript;
   const website = tag.dataset.site;
   const domain = 'glyphbeat.com';
   const landingPaths = ['/', '/index.html', '/en.html', '/ru.html'];
-  if (location.hostname !== domain || !landingPaths.includes(location.pathname) || !website ||
+  const editor = location.pathname === '/editor.html';
+  if (location.origin !== 'https://' + domain || (!editor && !landingPaths.includes(location.pathname)) || !website ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
 
   // Keep campaign attribution, never arbitrary URL parameters or referral paths.
@@ -42,13 +43,62 @@
   tracker.referrerPolicy = 'no-referrer';
   Object.assign(tracker.dataset, {websiteId:website, domains:domain, doNotTrack:'true',
     excludeHash:'true', beforeSend:'glyphBeatBeforeSend'});
+  // Only manual events in the editor. Never inspect form fields, file links or errors.
+  if (editor) tracker.dataset.autoTrack = 'false';
   tracker.onload = () => {
+    if (editor) send();
     const pending = queue;
     queue = null;
     for (const args of pending) send(...args);
   };
   tracker.onerror = () => { queue = null; };
   document.head.append(tracker);
+
+  if (editor) {
+    tag.ready = true;
+    const actions = new Set(['editor_open','demo_loaded','audio_loaded','device_selected',
+                             'preview_play','export_success','export_error']);
+    tag.report = (name, {device, source, lang}) => {
+      if (actions.has(name)) event(name, {device, source, lang});
+    };
+
+    // Count only focused, visible time. Each report adds new whole seconds only.
+    const idleMs = 30000;
+    const visible = () => !document.hidden && document.hasFocus();
+    let since = null, lastInput = 0, elapsed = 0, sent = 0;
+    function tick(now, flush) {
+      if (since === null) return;
+      const until = Math.min(now, lastInput + idleMs);
+      elapsed += Math.max(0, until - since);
+      const idle = now >= lastInput + idleMs;
+      since = flush || idle ? null : now;
+      const total = Math.floor(elapsed / 1000);
+      const seconds = total - sent;
+      if (seconds > 0 && (flush || idle || seconds >= 60)) {
+        sent = total;
+        event('editor_engagement', {seconds, total_seconds:total});
+      }
+    }
+    function resume() {
+      if (!visible()) return;
+      const now = performance.now();
+      tick(now, false);
+      lastInput = since = now;
+    }
+    const pause = () => tick(performance.now(), true);
+    const sync = () => visible() ? resume() : pause();
+    for (const name of ['pointerdown','keydown','input','wheel','scroll','touchstart']) {
+      document.addEventListener(name, resume, {capture:true, passive:true});
+    }
+    window.addEventListener('focus', resume);
+    window.addEventListener('blur', pause);
+    window.addEventListener('pagehide', pause);
+    window.addEventListener('pageshow', sync);
+    document.addEventListener('visibilitychange', sync);
+    setInterval(() => tick(performance.now(), !visible()), 5000);
+    resume();
+    return;
+  }
 
   const trackName = url => /\/(Tide|Cycle|Beat|Layers|Phone2-Contrast-6\.1|Phone4a-Bar-6\.1|Phone4aPro-Matrix-6\.1)\.(ogg|mp3)$/i.exec(url)?.[1];
   const clicks = e => {

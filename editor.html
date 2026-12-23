@@ -492,7 +492,9 @@ a{color:#ffadb4}
  <a href="https://github.com/AntifrizRr/GlyphBeatStudio" id="compatibility" target="_blank" rel="noopener noreferrer" data-i18n="compatibility"></a>
  <p class="muted" data-i18n="receiptPrivacy"></p>
 </section></section>
-</div><footer class="footer"><div class="footer-note">GLYPHBEAT STUDIO / V3.0 ALPHA.6.1 · 2026</div><div class="disclaimer"><span data-i18n="disclaimer">Независимый проект. Не является официальным приложением Nothing.</span></div></footer><details style="margin-top:12px;color:var(--muted);font-size:12px"><summary><span data-i18n="license">Лицензия GlyphBeat Studio / Software license</span></summary><p>Proprietary freeware · Copyright © 2026 Roman Petrov (AntifrizRr), to the extent rights are held. All rights reserved, subject to the EULA, applicable law and third-party licenses.</p><details><summary>Русский — EULA 1.0</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:12px 0"># GlyphBeat Studio — Лицензионное соглашение с конечным пользователем (EULA)
+</div><footer class="footer"><div class="footer-note">GLYPHBEAT STUDIO / V3.0 ALPHA.6.1 · 2026</div><div class="disclaimer"><span data-i18n="disclaimer">Независимый проект. Не является официальным приложением Nothing.</span></div></footer>
+<details class="disclaimer" style="margin-top:12px"><summary data-i18n="metricsTitle"></summary><p data-i18n="metricsNote"></p></details>
+<details style="margin-top:12px;color:var(--muted);font-size:12px"><summary><span data-i18n="license">Лицензия GlyphBeat Studio / Software license</span></summary><p>Proprietary freeware · Copyright © 2026 Roman Petrov (AntifrizRr), to the extent rights are held. All rights reserved, subject to the EULA, applicable law and third-party licenses.</p><details><summary>Русский — EULA 1.0</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:12px 0"># GlyphBeat Studio — Лицензионное соглашение с конечным пользователем (EULA)
 
 Версия 1.0 · Утверждено 08.12.2026
 
@@ -2173,6 +2175,8 @@ const wave=$('wave'),over=$('overlay'),timeLine=$('timeline'), status=(key,...ar
 const I18N={
   "ru": {
     "libTitle": "Библиотека пресетов",
+    "metricsTitle": "Конфиденциальность и статистика",
+    "metricsNote": "В онлайн-редакторе Umami Cloud (ЕС) учитывает открытия, загрузку демо и своих треков, выбранные модели, предпрослушивания, результаты экспорта и активное время. Музыка, имена файлов и проекты остаются на устройстве. Do Not Track и Global Privacy Control отключают аналитику. В офлайн-версии из ZIP счётчика нет.",
     "option_heart": "Сердце",
     "option_rings": "Кольца",
     "hint_heart": "Сердце пульсирует в такт. Ширина меняет размер, скорость задаёт время сжатия.",
@@ -2485,6 +2489,8 @@ const I18N={
   },
   "en": {
     "libTitle": "Preset library",
+    "metricsTitle": "Privacy and usage statistics",
+    "metricsNote": "Umami Cloud (EU) counts online editor opens, demo and audio loads, selected models, previews, export results and active time. Audio, file names and projects stay on your device. Do Not Track and Global Privacy Control disable analytics. The offline ZIP contains no tracker.",
     "option_heart": "Heart",
     "option_rings": "Rings",
     "hint_heart": "The heart pulses on each beat. Width changes its size and speed controls how fast it settles.",
@@ -3012,6 +3018,7 @@ let figureBackup=null;
 $('device').onchange=()=>{++playVersion;stop();rendered=null;selectedEvent=0;eventMessage='';gridNotice='';clearReceipt();
  // Keep bar lengths and common effects when adapting a sequence to strips.
  const device=$('device').value,fromMatrix=Core.profiles[mixerDevice]?.matrix;
+ measure('device_selected',device);
  if(fromMatrix&&!Core.profiles[device].matrix){
   const backup=figureBackup={style:$('style').value,cycle,steps:new Map()};
   if(cycle)for(const step of cycle.steps)if(!Core.supportsStyle(device,step.style)){
@@ -3252,6 +3259,7 @@ async function play(){
    if(remaining<=0) finish(); else state.endTimer=setTimeout(finish,remaining*1000);
   };
   node.start(clock,Math.min(b.duration-eps,at));refreshPlayButtons();
+  measure('preview_play');
   const draw=()=>{
    if(playing!==state)return;
    const elapsed=audibleTime(c)-clock;
@@ -4063,6 +4071,7 @@ function load(buf,name,initial=15,fileName='',draftId='',file=null,old=''){
  $('title').value=name.slice(0,70);for(const id of editing)$(id).disabled=id==='exp'&&busy;
  select(0,Math.min(initial,buf.duration),true);view(buf.duration,0);recoverTracks();seedEventAtCursor();refreshEditor();
  status('statusReady');
+ measure(demoLoaded?'demo_loaded':'audio_loaded');
 }
 $('file').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file || (hasEvents() && !await ask('replaceTrack')))return;
@@ -4472,6 +4481,7 @@ $('exp').onclick=async()=>{
  showReceipt();busy=true;$('exp').disabled=true;$('cancelExport').hidden=false;$('cancelExport').disabled=false;
  const task={cancelled:false,abort:null};exportTask=task;
  const revision=dataVersion,from=left,to=right;
+ const exportSource=demoLoaded?'demo':'audio';
  function onTempo(value){
   if(dataVersion===revision && left===from && right===to && !task.cancelled){
    if(value)setTempo('tempoFound',value.bpm);else setTempo('tempoNone');
@@ -4501,10 +4511,15 @@ $('exp').onclick=async()=>{
   const safe=safeName(name);
   const filename=safe+' - '+model+'.ogg';
   download(result,filename,'audio/ogg');
+  task.completed=true;
+  measure('export_success',device,exportSource);
   $('receiptFile').textContent=filename;
   showReceipt(device);
   status(importKey(device)==='importSystem'?'downloadSystem':'statusDownloaded');
- }catch(e){if(task.cancelled)status('exportCancelled');else status('statusExportError',e);}
+ }catch(e){
+  if(task.cancelled)status('exportCancelled');
+  else {if(!task.completed)measure('export_error',device,exportSource);status('statusExportError',e);}
+ }
  finally{busy=false;exportTask=null;$('exp').disabled=false;$('cancelExport').hidden=true;}
 };
 
@@ -4512,11 +4527,31 @@ $('exp').onclick=async()=>{
 $('editor').hidden=false;
 $('languageSwitch').hidden=false;
 $('startupHelp').hidden=true;
-// Only these two fragments request a demo. Never use query parameters,
-// auto-play audio, or fetch any remote media when opened from a landing page.
+// No network dependency for opening, editing or exporting. Only pass fixed labels.
+function connectMetrics(){
+ const skip=()=>{};
+ try{
+  if(location.origin!=='https://glyphbeat.com'||location.pathname!=='/editor.html'||
+     navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return skip;
+  const script=document.createElement('script'),pending=[];
+  script.src='/analytics.js?v=61-3';
+  script.referrerPolicy='no-referrer';
+  script.dataset.site='2b18aa50-27c9-469b-a6aa-5f7bdfd5d41f';
+  script.report=(...args)=>{if(pending.length<24)pending.push(args);};
+  script.onload=()=>{if(script.ready)for(const args of pending)script.report(...args);pending.length=0;};
+  script.onerror=()=>{pending.length=0;script.report=skip;};
+  document.head.append(script);
+  return (name,device=$('device').value,source=audio?(demoLoaded?'demo':'audio'):'none')=>{
+   try{script.report(name,{device:Core.profiles[device].name,source,lang});}catch{}
+  };
+ }catch{return skip;}
+}
+const measure=connectMetrics();
 const demoLink=globalThis.location?.hash;
-if(demoLink==='#demo-ru'||demoLink==='#demo-en'){
- applyLanguage(demoLink.slice(-2),false);
+const openDemo=demoLink==='#demo-ru'||demoLink==='#demo-en';
+if(openDemo)applyLanguage(demoLink.slice(-2),false);
+measure('editor_open');
+if(openDemo){
  $('demo').onclick().catch(e=>status('statusFileError',e));
 }
 </script>
