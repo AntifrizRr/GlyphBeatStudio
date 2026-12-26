@@ -40,6 +40,7 @@ function setLanguage(code){
    if(link.dataset.lang===code)link.setAttribute('aria-current','page');
    else link.removeAttribute('aria-current');
  });
+ $$('[data-guide]').forEach(link=>{link.href=(en?'/glyph-composer/':'/ru/glyph-composer/')+link.dataset.guide});
  syncLanguageURL(code);
  $('#license').href='https://github.com/AntifrizRr/GlyphBeatStudio/blob/main/legal/EULA.'+code+'.md';
  if(film.textTracks.length)film.textTracks[0].mode=en?'disabled':'showing';
