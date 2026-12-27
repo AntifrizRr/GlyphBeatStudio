@@ -31,7 +31,7 @@ body:
     attributes:
       label: Editor version and test name / Версия редактора и название теста
       description: "For test results / Для результатов теста"
-      placeholder: "Web Alpha 6.1 · Phone2-Contrast-6.1"
+      placeholder: "Web Alpha 6.2 · Snowfall / Снегопад"
   - type: dropdown
     id: scenario
     attributes:
