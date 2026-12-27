@@ -24,7 +24,7 @@
     "en",
     "ru"
   ],
-  "softwareVersion": "Web Alpha 6.1",
+  "softwareVersion": "Web Alpha 6.2",
   "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
@@ -33,7 +33,7 @@
     "description": "Free for personal use"
   },
   "description": "Make a Glyph ringtone from your own music. Choose your Nothing Phone model, sync the lights, preview the result and export an OGG in your browser.",
-  "downloadUrl": "https://glyphbeat.com/downloads/GlyphBeat-Studio-Web-Alpha-6.1-public.zip",
+  "downloadUrl": "https://glyphbeat.com/downloads/GlyphBeat-Studio-Web-Alpha-6.2-public.zip",
   "image": "https://glyphbeat.com/assets/poster.jpg",
   "mainEntityOfPage": "https://glyphbeat.com/editor.html",
   "featureList": [
@@ -302,13 +302,99 @@ a{color:#ffadb4}
 #receipt code{color:#fff}
 #miniGlyph{flex:none}
 @media(max-width:760px){#miniGlyph{height:126px;width:24%;padding:3px;background:#070708}#miniGlyph[data-matrix=true]{width:34%;height:auto;aspect-ratio:1}}
+/* Quick Create shares the same controls and project as Studio. */
+#modeBar{display:flex;align-items:center;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+.mode-pair{display:flex;gap:4px;border:1px solid var(--line);border-radius:15px;padding:4px;background:#080808}
+.mode-pair button{border:1px solid transparent;width:auto;min-height:44px;padding:8px 18px;margin:0;background:transparent;color:#aaa}
+.mode-pair button[aria-pressed=true]{background:#2d2d2d;border-color:#444;color:#fff}
+.mode-pair [aria-pressed=true]::before{content:"";width:7px;height:7px;background:var(--pink);margin-right:8px;border-radius:50%;display:inline-block;vertical-align:2px}
+#modeHint{color:#bcbcbc;flex:1;min-width:min(230px,100%);font-size:13px;margin:0}
+#presetOffer{background:#211a1b;border:1px solid #773138;border-radius:16px;padding:14px 18px;margin-bottom:14px}
+#presetOffer p{overflow-wrap:anywhere;margin:0}
+#presetOffer button,.quickLength button,#presetShare{min-height:44px}
+#presetShare{margin-top:10px}
+#presetUrl{font:12px var(--mono)}
+.quickLength,#mobileMix{display:none}
+#editor[data-simple=true] .quickLength{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.quickLength button{flex:1 0 52px;margin:0;font-family:var(--mono);font-size:13px;padding:8px 5px}
+.quickLength button[aria-pressed=true]{color:#ffafb6;background:#301c20;border-color:var(--pink)}
+#editor[data-simple=true] :is(.mode-field,.lighttools,.cycle-switch,.presetrow,.lightgroup,#autoHint,#cyclePanel,#tempo,.lib-save,label[for=libName],.lib-tabs,#libInfo,#libSearchBox,#libWarning,#libName,.pan,#presetLibrary>.toolbar,.export-card>.toolbar,#draftManager,.audio-card>.toolbar,.preview-card details){display:none}
+#editor[data-simple=true] .lib-monitor{position:static;padding:6px 0;background:none}
+#editor[data-simple=true] .lib-monitor :is(svg,#libPlay,#libDemo){display:none}
+#editor[data-simple=true] #libUndo:disabled{display:none}
+#editor[data-simple=true] #libCards{margin-top:0}
+#editor[data-simple=true] #presetLibrary{margin-top:0}
+#editor[data-simple=true] .lib-pick{min-height:92px}
+#editor[data-simple=true] #chooseAudio{background:#f4f4f4;color:#151515}
+#editor[data-simple=true] #wave{height:112px}
+#editor[data-simple=true] #start,#editor[data-simple=true] #end{font-size:16px}
+#editor[data-simple=true][data-ready=false] .audio-card~.settings-card,
+#editor[data-simple=true][data-ready=false] .audio-card>:is(#timeline,#ticks,.stats,.grid,.quickLength,p:last-child){display:none}
+@media(max-width:760px){
+ #modeBar{gap:8px}.mode-pair{width:100%}.mode-pair button{flex:auto;padding:6px;font-size:14px}
+ #editor[data-simple=true]{grid-template-areas:"audio" "settings" "preview" "export";grid-template-columns:minmax(0,1fr)}
+ #editor[data-simple=true][data-ready=true] #mobileMix{display:grid;position:fixed;bottom:0;left:0;right:0;z-index:8;
+  grid-template-columns:36px minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:8px;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #414141;background:#111}
+ #mobileMix button{min-height:48px;font-size:14px;padding:6px 3px;margin:0}
+ #mobileMix svg{width:34px;height:58px}
+ #editor[data-simple=true][data-ready=true]~footer{margin-top:24px}
+ main:has(#editor[data-simple=true][data-ready=true]){padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+ #editor[data-simple=true] *{scroll-margin-bottom:94px}
+ #editor[data-simple=true] .preview-play{display:none}
+ #editor[data-simple=true] #phone{height:220px}
+ #editor[data-simple=true] #libCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Holiday Edition. Keep decoration behind the device and out of its LED group. */
+#holidaySwitch{display:grid;place-items:center;width:44px;height:44px;margin:0;padding:8px;border-radius:50%;color:#aaa;background:#181819}
+#holidaySwitch[aria-pressed=true]{color:#ff8e97;background:#311d20;border-color:#80434a}
+#holidaySwitch:hover{border-color:#ffc4ca}
+#holidaySwitch svg{width:24px;fill:currentColor}
+.holiday-kicker,.winter-sky{display:none}
+[data-holiday=on] .brand-copy .kicker{display:none}
+[data-holiday=on] .holiday-kicker{display:flex;gap:10px;align-items:center;margin-bottom:6px;font:650 11px/1.4 var(--mono);letter-spacing:.15em;color:#fff}
+.holiday-kicker svg{width:48px;color:#ff636e}
+[data-holiday=on] .winter-sky{display:block;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 92% 0%,#a32d3b38,transparent 52%),radial-gradient(ellipse at 8% 100%,#becdee15,transparent 45%)}
+.winter-sky svg{position:absolute;right:12px;top:12px;width:clamp(32px,12%,52px);color:#ff7f89}
+.winter-sky svg:last-child{right:auto;top:auto;left:12px;bottom:12px;color:#bcc1cb;width:clamp(26px,10%,44px)}
+.winter-sky::before,.winter-sky::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff90 1px,transparent 1.5px),radial-gradient(#ff969e99 1px,transparent 1.5px);background-size:63px 73px,93px 91px;background-position:12px 3px,5px 11px;opacity:.7}
+.winter-sky::after{transform:rotate(180deg);opacity:.36}
+@media(prefers-reduced-motion:no-preference){
+ .winter-sky::before{animation:winterShimmer 3.6s ease-in-out infinite alternate}
+ @keyframes winterShimmer{from{opacity:.32}to{opacity:.94}}
+}
+#holidaySet{margin:0 0 14px}
+#holidaySet h3{font:600 11px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center;margin:0 0 3px}
+#holidaySet h3::after{content:"";height:1px;background:var(--line);flex:auto}
+#holidayCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#holidayCards .lib-pick{font-size:13px}
+[data-holiday=on] #holidaySet h3,[data-holiday=on] #holidayCards svg{color:#ff929b}
+[data-holiday=on] #holidayCards .lib-pick[aria-pressed=false]:not(:hover){background:linear-gradient(125deg,#2b1e22,#1b1b1c);border-color:#523237}
+#figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#figures button{flex-direction:column;width:100%;overflow-wrap:anywhere;min-height:76px;gap:5px}
+#figures svg{height:24px}
+@media(max-width:930px){
+ #figures{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #figures button{min-height:52px;flex-direction:row;justify-content:flex-start}
+ #holidayCards .lib-pick{font-size:12px;padding:8px}
+}
+@media(max-width:475px){
+ #holidayCards .lib-pick{font-size:11px;padding:6px;align-items:center;text-align:center}
+ #holidayCards .lib-pick small{display:none}
+ #editor[data-simple=true] #holidayCards .lib-pick{min-height:78px}
+ #holidayCards .lib-pick span{hyphens:auto}
+}
+@media(max-width:380px){
+ .header-meta .chip{font-size:9px;padding:6px;letter-spacing:.03em}
+ #figures button{flex-direction:column;justify-content:center}
+}
 </style></head><body>
 <dialog id="question" aria-labelledby="questionText" hidden>
 <p id="questionText"></p>
 <div class="buttons"><button id="questionNo" data-i18n="askNo" autofocus>Отмена</button><button id="questionYes" class="primary" data-i18n="askYes">Продолжить</button></div>
 </dialog>
 <main>
-<header><div class="brand"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110"><rect x="3" y="3" width="104" height="104" rx="23" fill="#202020" stroke="#404040" stroke-width="2"/><path d="M13 24V13H24 M86 97H97V86" fill="none" stroke="#777" stroke-width="2.3" stroke-linecap="round"/><g transform="translate(0 5)"><circle cx="17.0" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="29.5" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="29.5" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="29.5" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="32.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="68.0" r="3.3" fill="#f4f4f4"/><circle cx="54.5" cy="23.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="32.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="41.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="50.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="59.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="68.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="77.0" r="3.3" fill="#f34f5a"/><circle cx="67.0" cy="32.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="68.0" r="3.3" fill="#f4f4f4"/><circle cx="79.5" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="79.5" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="79.5" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="92.0" cy="50.0" r="3.3" fill="#f4f4f4"/></g></svg><div class="brand-copy"><div class="kicker">YOUR MUSIC. YOUR LIGHT.</div><h1>GlyphBeat Studio<span style="color:var(--pink)">.</span></h1><p><span data-i18n="tagline">Локальная студия светомузыкальных рингтонов</span></p></div></div><div class="header-meta"><span class="chip accent">3.0 ALPHA.6.1</span><span class="chip" data-i18n="offline">OFFLINE</span><div class="language-switch" id="languageSwitch" hidden role="group" aria-label="Язык интерфейса" data-i18n-aria-label="language"><button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button><button type="button" id="lang-ru" lang="ru" aria-pressed="true">RU</button></div></div></header>
+<header><div class="brand"><svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110"><rect x="3" y="3" width="104" height="104" rx="23" fill="#202020" stroke="#404040" stroke-width="2"/><path d="M13 24V13H24 M86 97H97V86" fill="none" stroke="#777" stroke-width="2.3" stroke-linecap="round"/><g transform="translate(0 5)"><circle cx="17.0" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="29.5" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="29.5" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="29.5" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="32.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="42.0" cy="68.0" r="3.3" fill="#f4f4f4"/><circle cx="54.5" cy="23.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="32.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="41.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="50.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="59.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="68.0" r="3.3" fill="#f34f5a"/><circle cx="54.5" cy="77.0" r="3.3" fill="#f34f5a"/><circle cx="67.0" cy="32.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="67.0" cy="68.0" r="3.3" fill="#f4f4f4"/><circle cx="79.5" cy="41.0" r="3.3" fill="#f4f4f4"/><circle cx="79.5" cy="50.0" r="3.3" fill="#f4f4f4"/><circle cx="79.5" cy="59.0" r="3.3" fill="#f4f4f4"/><circle cx="92.0" cy="50.0" r="3.3" fill="#f4f4f4"/></g></svg><div class="brand-copy"><div class="kicker">YOUR MUSIC. YOUR LIGHT.</div><div class="holiday-kicker" lang="en">HOLIDAY EDITION <svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 1h.01M3 1h.01M5 1h.01M9 1h.01M11 1h.01M13 1h.01M17 1h.01M19 1h.01M21 1h.01M25 1h.01M27 1h.01M29 1h.01M5 3h.01M9 3h.01M13 3h.01M21 3h.01M29 3h.01M1 5h.01M3 5h.01M5 5h.01M9 5h.01M13 5h.01M17 5h.01M19 5h.01M21 5h.01M27 5h.01M1 7h.01M9 7h.01M13 7h.01M17 7h.01M27 7h.01M1 9h.01M3 9h.01M5 9h.01M9 9h.01M11 9h.01M13 9h.01M17 9h.01M19 9h.01M21 9h.01M27 9h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg></div><h1>GlyphBeat Studio<span style="color:var(--pink)">.</span></h1><p><span data-i18n="tagline">Локальная студия светомузыкальных рингтонов</span></p></div></div><div class="header-meta"><button id="holidaySwitch" hidden type="button" data-i18n-title="holidayTheme" data-i18n-aria-label="holidayTheme" aria-pressed="true"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h.01M7 1h.01M13 1h.01M3 3h.01M7 3h.01M11 3h.01M5 5h.01M7 5h.01M9 5h.01M1 7h.01M3 7h.01M5 7h.01M7 7h.01M9 7h.01M11 7h.01M13 7h.01M5 9h.01M7 9h.01M9 9h.01M3 11h.01M7 11h.01M11 11h.01M1 13h.01M7 13h.01M13 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg></button><span class="chip accent">3.0 ALPHA.6.2</span><span class="chip" data-i18n="offline">OFFLINE</span><div class="language-switch" id="languageSwitch" hidden role="group" aria-label="Язык интерфейса" data-i18n-aria-label="language"><button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button><button type="button" id="lang-ru" lang="ru" aria-pressed="true">RU</button></div></div></header>
 <aside class="card" id="startupHelp" aria-labelledby="startupTitle">
 <div lang="ru">
 <h2 id="startupTitle">Если редактор не открылся</h2>
@@ -321,12 +407,33 @@ a{color:#ffadb4}
 <p>In Files, open <strong>GlyphBeat Studio.html</strong> with Chrome. The editor needs JavaScript.</p>
 </div>
 </aside>
-<div class="layout" id="editor" hidden><section class="card audio-card">
+<div id="modeBar" hidden>
+ <div class="mode-pair" role="group" data-i18n-aria-label="viewMode">
+  <button id="quickMode" aria-controls="editor" data-i18n="quickMode"></button>
+  <button id="studioMode" aria-controls="editor" data-i18n="studioMode"></button>
+ </div>
+ <p id="modeHint"></p>
+</div>
+<section id="presetOffer" hidden aria-live="polite">
+ <p id="offerText"></p>
+ <div class="toolbar"><button id="acceptPreset" data-i18n="acceptPreset"></button><button id="dismissPreset" data-i18n="dismissPreset"></button></div>
+</section>
+<div class="layout" id="editor" hidden>
+<div id="mobileMix">
+ <svg viewBox="33 3 154 295" aria-hidden="true"><use href="#leds"/></svg>
+ <button id="mobilePlay" disabled></button>
+ <button id="mobileExport" class="primary" disabled data-i18n="download"></button>
+</div><section class="card audio-card">
 <div class="section-head"><div class="section-title"><span class="section-id">01/</span><h2><span data-i18n="audioDevice">Звук и устройство</span></h2></div><span class="panel-tag" data-i18n="inputTag">INPUT</span></div>
 <label><span data-i18n="targetPhone">Целевой смартфон</span><select id="device" aria-label="Целевой смартфон" data-i18n-aria-label="deviceAria"></select></label>
 <p class="hint muted" id="deviceInfo"></p>
 <div class="line"><h3><span data-i18n="audioTrack">Аудиодорожка</span></h3><button id="demo"><span data-i18n="loadDemo">Загрузить демо</span></button></div>
 <div><span class="hint" data-i18n="formats">MP3, WAV, FLAC, M4A или OGG</span><div class="file-row"><button type="button" id="chooseAudio" data-i18n="chooseFile">Выбрать файл</button><span id="fileName" aria-live="polite"></span></div><input hidden type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg,.aac,.opus" aria-label="Аудиофайл" data-i18n-aria-label="fileAria"></div>
+<div class="quickLength" role="group" data-i18n-aria-label="clipLength">
+ <button id="clip8" data-i18n="short8"></button>
+ <button id="clip15" data-i18n="short15"></button>
+ <button id="clip30" data-i18n="short30"></button>
+</div>
 <div id="timeline" tabindex="0" aria-label="Звуковая волна. Перетащи границы выбора или тяни мышью, чтобы выделить новый фрагмент." data-i18n-aria-label="waveAria"><canvas id="wave" width="1280" height="192"></canvas><canvas id="overlay" width="1280" height="192"></canvas></div>
 <div id="ticks"><span>0:00</span><span></span><span></span><span></span><span></span></div>
 <div class="toolbar"><button id="out" disabled><span data-i18n="zoomOut">− Масштаб</span></button><button id="in" disabled><span data-i18n="zoomIn">+ Масштаб</span></button><button id="fit" disabled><span data-i18n="fit">К выделению</span></button><button id="whole" disabled><span data-i18n="whole">Вся песня</span></button></div>
@@ -336,6 +443,7 @@ a{color:#ffadb4}
 <div class="toolbar"><button id="setStart" disabled><span data-i18n="setStart">Начало ← курсор</span></button><button id="setEnd" disabled><span data-i18n="setEnd">Конец ← курсор</span></button><label class="smallcheck"><input id="loop" type="checkbox"><span data-i18n="loop"> Повтор фрагмента</span></label></div>
 <p class="hint muted"><span data-i18n-html="waveHint">Тяни за красные границы. Клик ставит курсор, <kbd class="key">Пробел</kbd> запускает или ставит на паузу. Время можно ввести вручную: <code>1:25.300</code> или <code>85.3</code>.</span></p>
 </section><section class="card preview-card"><div class="section-head"><div class="section-title"><span class="section-id">LIVE/</span><h2><span data-i18n="preview">Предпросмотр</span></h2></div><span class="panel-tag">GLYPH</span></div><div class="preview-stage">
+<div class="winter-sky" aria-hidden="true"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h.01M7 1h.01M13 1h.01M3 3h.01M7 3h.01M11 3h.01M5 5h.01M7 5h.01M9 5h.01M1 7h.01M3 7h.01M5 7h.01M7 7h.01M9 7h.01M11 7h.01M13 7h.01M5 9h.01M7 9h.01M9 9h.01M3 11h.01M7 11h.01M11 11h.01M1 13h.01M7 13h.01M13 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><svg viewBox="0 0 14 22" aria-hidden="true"><path d="M7 1h.01M7 5h.01M5 7h.01M7 7h.01M9 7h.01M7 9h.01M5 11h.01M7 11h.01M9 11h.01M3 13h.01M5 13h.01M7 13h.01M9 13h.01M11 13h.01M5 15h.01M7 15h.01M9 15h.01M3 17h.01M5 17h.01M7 17h.01M9 17h.01M11 17h.01M1 19h.01M3 19h.01M5 19h.01M7 19h.01M9 19h.01M11 19h.01M13 19h.01M7 21h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg></div>
 <svg id="phone" viewBox="0 0 220 310" aria-label="Схема подсветки выбранного телефона" data-i18n-aria-label="phoneAria">
 <defs>
  <linearGradient id="rim61" x1="0" x2=".7" y2="1">
@@ -454,19 +562,29 @@ a{color:#ffadb4}
   <div><button id="libDemo" data-i18n="loadDemo"></button><button id="libPlay"></button><button id="libUndo" data-i18n="libUndo" disabled></button></div>
  </div>
  <label id="libSearchBox" hidden><span data-i18n="libSearch"></span><input id="libSearch" type="search" maxlength="40" autocomplete="off"></label>
+ <section id="holidaySet" aria-labelledby="holidayLabel"><h3 id="holidayLabel" lang="en">Holiday Edition</h3><div id="holidayCards"></div></section>
  <div id="libCards"></div>
  <p id="libEmpty" class="hint muted"></p>
  <p id="libInfo" class="hint muted" data-i18n="libHint"></p>
  <label for="libName" data-i18n="libName"></label>
  <div class="lib-save"><input id="libName" maxlength="40" autocomplete="off"><button id="libSave" data-i18n="libSave"></button></div>
+ <button id="presetShare" data-i18n="saveShare"></button>
+ <input type="text" hidden readonly id="presetUrl" data-i18n-aria-label="presetLink">
  <p id="libStatus" class="hint" role="status"></p>
  <p id="libWarning" class="hint" role="status"></p>
  <div class="toolbar"><button id="presetSave" data-i18n="savePreset"></button><button id="presetLoad" data-i18n="loadPreset"></button><input type="file" id="presetFile" accept=".json,application/json" hidden></div>
 </details>
 <button id="layerPlay" hidden disabled></button>
 <label class="cycle-switch"><span data-i18n="cycleToggle">Смена эффектов по тактам</span><input id="cycleEnabled" type="checkbox" role="switch" aria-controls="cyclePanel" disabled></label>
-<div id="figures" hidden><button id="fig-heart" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="3" cy="3" r=".8"/><circle cx="5" cy="3" r=".8"/><circle cx="9" cy="3" r=".8"/><circle cx="11" cy="3" r=".8"/><circle cx="1" cy="5" r=".8"/><circle cx="3" cy="5" r=".8"/><circle cx="5" cy="5" r=".8"/><circle cx="7" cy="5" r=".8"/><circle cx="9" cy="5" r=".8"/><circle cx="11" cy="5" r=".8"/><circle cx="13" cy="5" r=".8"/><circle cx="1" cy="7" r=".8"/><circle cx="3" cy="7" r=".8"/><circle cx="5" cy="7" r=".8"/><circle cx="7" cy="7" r=".8"/><circle cx="9" cy="7" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="13" cy="7" r=".8"/><circle cx="3" cy="9" r=".8"/><circle cx="5" cy="9" r=".8"/><circle cx="7" cy="9" r=".8"/><circle cx="9" cy="9" r=".8"/><circle cx="11" cy="9" r=".8"/><circle cx="5" cy="11" r=".8"/><circle cx="7" cy="11" r=".8"/><circle cx="9" cy="11" r=".8"/><circle cx="7" cy="13" r=".8"/></svg><span data-i18n="option_heart"></span></button><button id="fig-rings" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="1" r=".8"/><circle cx="7" cy="1" r=".8"/><circle cx="9" cy="1" r=".8"/><circle cx="3" cy="3" r=".8"/><circle cx="11" cy="3" r=".8"/><circle cx="1" cy="5" r=".8"/><circle cx="7" cy="5" r=".8"/><circle cx="13" cy="5" r=".8"/><circle cx="1" cy="7" r=".8"/><circle cx="5" cy="7" r=".8"/><circle cx="9" cy="7" r=".8"/><circle cx="13" cy="7" r=".8"/><circle cx="1" cy="9" r=".8"/><circle cx="7" cy="9" r=".8"/><circle cx="13" cy="9" r=".8"/><circle cx="3" cy="11" r=".8"/><circle cx="11" cy="11" r=".8"/><circle cx="5" cy="13" r=".8"/><circle cx="7" cy="13" r=".8"/><circle cx="9" cy="13" r=".8"/></svg><span data-i18n="option_rings"></span></button></div>
-<div class="presetrow"><span id="cycleSummary" hidden></span><select aria-label="Рисунок" data-i18n-aria-label="patternAria" id="style"><option value="wave" data-i18n="option_wave">Бегущая волна</option><option value="pulse" data-i18n="option_pulse">Импульсы в такт</option><option value="spectrum" data-i18n="option_spectrum">Эквалайзер</option><option value="cascade" data-i18n="option_cascade">Каскад</option><option value="mirror" data-i18n="option_mirror">Зеркало</option><option value="breath" data-i18n="option_breath">Дыхание</option><option value="chase" data-i18n="option_chase">Бегунок</option><option value="fill" data-i18n="option_fill">Заполнение</option><option value="alternate" data-i18n="option_alternate">Перекличка</option><option value="heart" data-i18n="option_heart">Сердце</option><option value="rings" data-i18n="option_rings">Кольца</option></select><button id="reset" title="Сбросить параметры подсветки" data-i18n-title="resetTitle"><span data-i18n="reset">Сброс</span></button></div>
+<div id="figures" hidden><button id="fig-heart" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="3" cy="3" r=".8"/><circle cx="5" cy="3" r=".8"/><circle cx="9" cy="3" r=".8"/><circle cx="11" cy="3" r=".8"/><circle cx="1" cy="5" r=".8"/><circle cx="3" cy="5" r=".8"/><circle cx="5" cy="5" r=".8"/><circle cx="7" cy="5" r=".8"/><circle cx="9" cy="5" r=".8"/><circle cx="11" cy="5" r=".8"/><circle cx="13" cy="5" r=".8"/><circle cx="1" cy="7" r=".8"/><circle cx="3" cy="7" r=".8"/><circle cx="5" cy="7" r=".8"/><circle cx="7" cy="7" r=".8"/><circle cx="9" cy="7" r=".8"/><circle cx="11" cy="7" r=".8"/><circle cx="13" cy="7" r=".8"/><circle cx="3" cy="9" r=".8"/><circle cx="5" cy="9" r=".8"/><circle cx="7" cy="9" r=".8"/><circle cx="9" cy="9" r=".8"/><circle cx="11" cy="9" r=".8"/><circle cx="5" cy="11" r=".8"/><circle cx="7" cy="11" r=".8"/><circle cx="9" cy="11" r=".8"/><circle cx="7" cy="13" r=".8"/></svg><span data-i18n="option_heart"></span></button><button id="fig-rings" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="1" r=".8"/><circle cx="7" cy="1" r=".8"/><circle cx="9" cy="1" r=".8"/><circle cx="3" cy="3" r=".8"/><circle cx="11" cy="3" r=".8"/><circle cx="1" cy="5" r=".8"/><circle cx="7" cy="5" r=".8"/><circle cx="13" cy="5" r=".8"/><circle cx="1" cy="7" r=".8"/><circle cx="5" cy="7" r=".8"/><circle cx="9" cy="7" r=".8"/><circle cx="13" cy="7" r=".8"/><circle cx="1" cy="9" r=".8"/><circle cx="7" cy="9" r=".8"/><circle cx="13" cy="9" r=".8"/><circle cx="3" cy="11" r=".8"/><circle cx="11" cy="11" r=".8"/><circle cx="5" cy="13" r=".8"/><circle cx="7" cy="13" r=".8"/><circle cx="9" cy="13" r=".8"/></svg><span data-i18n="option_rings"></span></button>
+<button id="fig-tree" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1h.01M5 3h.01M7 3h.01M9 3h.01M7 5h.01M5 7h.01M7 7h.01M9 7h.01M3 9h.01M5 9h.01M7 9h.01M9 9h.01M11 9h.01M1 11h.01M3 11h.01M5 11h.01M7 11h.01M9 11h.01M11 11h.01M13 11h.01M7 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span data-i18n="option_tree"></span></button>
+<button id="fig-snowflake" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h.01M7 1h.01M13 1h.01M3 3h.01M7 3h.01M11 3h.01M5 5h.01M7 5h.01M9 5h.01M1 7h.01M3 7h.01M5 7h.01M7 7h.01M9 7h.01M11 7h.01M13 7h.01M5 9h.01M7 9h.01M9 9h.01M3 11h.01M7 11h.01M11 11h.01M1 13h.01M7 13h.01M13 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span data-i18n="option_snowflake"></span></button>
+<button id="fig-snowfall" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h.01M11 1h.01M7 3h.01M1 5h.01M13 5h.01M5 7h.01M9 7h.01M11 9h.01M3 11h.01M7 11h.01M1 13h.01M13 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span data-i18n="option_snowfall"></span></button>
+<button id="fig-countdown" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h.01M5 1h.01M7 1h.01M9 1h.01M11 3h.01M11 5h.01M5 7h.01M7 7h.01M9 7h.01M11 9h.01M11 11h.01M3 13h.01M5 13h.01M7 13h.01M9 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span data-i18n="option_countdown"></span></button>
+<button id="fig-year2027" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1h.01M3 1h.01M5 1h.01M9 1h.01M11 1h.01M13 1h.01M5 3h.01M13 3h.01M1 5h.01M3 5h.01M5 5h.01M11 5h.01M1 7h.01M11 7h.01M1 9h.01M3 9h.01M5 9h.01M11 9h.01M1 13h.01M3 13h.01M5 13h.01M7 13h.01M9 13h.01M11 13h.01M13 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span data-i18n="option_year2027"></span></button>
+<button id="fig-fireworks" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h.01M7 1h.01M11 1h.01M7 3h.01M3 5h.01M11 5h.01M1 7h.01M5 7h.01M9 7h.01M13 7h.01M3 9h.01M11 9h.01M7 11h.01M3 13h.01M7 13h.01M11 13h.01" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/></svg><span data-i18n="option_fireworks"></span></button>
+</div>
+<div class="presetrow"><span id="cycleSummary" hidden></span><select aria-label="Рисунок" data-i18n-aria-label="patternAria" id="style"><option value="wave" data-i18n="option_wave">Бегущая волна</option><option value="pulse" data-i18n="option_pulse">Импульсы в такт</option><option value="spectrum" data-i18n="option_spectrum">Эквалайзер</option><option value="cascade" data-i18n="option_cascade">Каскад</option><option value="mirror" data-i18n="option_mirror">Зеркало</option><option value="breath" data-i18n="option_breath">Дыхание</option><option value="chase" data-i18n="option_chase">Бегунок</option><option value="fill" data-i18n="option_fill">Заполнение</option><option value="alternate" data-i18n="option_alternate">Перекличка</option><option value="heart" data-i18n="option_heart">Сердце</option><option value="rings" data-i18n="option_rings">Кольца</option><option value="tree" data-i18n="option_tree">Ёлка</option><option value="snowflake" data-i18n="option_snowflake">Снежинка</option><option value="snowfall" data-i18n="option_snowfall">Снегопад</option><option value="countdown" data-i18n="option_countdown">Обратный отсчёт</option><option value="year2027" data-i18n="option_year2027">2027</option><option value="fireworks" data-i18n="option_fireworks">Фейерверк</option></select><button id="reset" title="Сбросить параметры подсветки" data-i18n-title="resetTitle"><span data-i18n="reset">Сброс</span></button></div>
 <section id="cyclePanel" hidden data-i18n-aria-label="cycleToggle">
 <div class="cycle-clock">
  <label><span data-i18n="seqTempo">Темп, BPM</span><input id="cycleBpm" type="number" inputmode="decimal" min="40" max="240" step="0.1"></label>
@@ -530,12 +648,12 @@ a{color:#ffadb4}
  <h3 id="receiptDevice"></h3>
  <p id="receiptFile" class="muted"></p>
  <ol><li id="receiptImport"></li><li data-i18n="receiptCall"></li></ol>
- <p id="receiptInfo"></p>
+ <p id="receiptInfo"></p><a id="receiptGuide" hidden target="_blank" rel="noopener noreferrer" data-i18n="guideLabel"></a>
  <a href="https://github.com/AntifrizRr/GlyphBeatStudio/issues/new?template=device-test.yml" id="reportDevice" target="_blank" rel="noopener noreferrer" data-i18n="reportDevice"></a>
  <a href="https://github.com/AntifrizRr/GlyphBeatStudio" id="compatibility" target="_blank" rel="noopener noreferrer" data-i18n="compatibility"></a>
  <p class="muted" data-i18n="receiptPrivacy"></p>
 </section></section>
-</div><footer class="footer"><div class="footer-note">GLYPHBEAT STUDIO / V3.0 ALPHA.6.1 · 2026</div><a style="color:inherit;font-size:13px;text-underline-offset:3px" id="composerGuide" href="/ru/glyph-composer/" target="_blank" rel="noopener noreferrer" data-i18n="guideLabel">Как установить OGG на Phone (2)</a><div class="disclaimer"><span data-i18n="disclaimer">Независимый проект. Не является официальным приложением Nothing.</span></div></footer>
+</div><footer class="footer"><div class="footer-note">GLYPHBEAT STUDIO / V3.0 ALPHA.6.2 · 2026</div><a style="color:inherit;font-size:13px;text-underline-offset:3px" id="composerGuide" href="/ru/glyph-composer/" target="_blank" rel="noopener noreferrer" data-i18n="guideLabel">Как установить OGG на Phone (2)</a><div class="disclaimer"><span data-i18n="disclaimer">Независимый проект. Не является официальным приложением Nothing.</span></div></footer>
 <details class="disclaimer" style="margin-top:12px"><summary data-i18n="metricsTitle"></summary><p data-i18n="metricsNote"></p></details>
 <details style="margin-top:12px;color:var(--muted);font-size:12px"><summary><span data-i18n="license">Лицензия GlyphBeat Studio / Software license</span></summary><p>Proprietary freeware · Copyright © 2026 Roman Petrov (AntifrizRr), to the extent rights are held. All rights reserved, subject to the EULA, applicable law and third-party licenses.</p><details><summary>Русский — EULA 1.0</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin:12px 0"># GlyphBeat Studio — Лицензионное соглашение с конечным пользователем (EULA)
 
@@ -1788,7 +1906,7 @@ function analyze(pcm,sr){
 // boundaries never drift on later repeats. The first effect covers the pickup.
 // Matrix figures use the same onset clock as the strip effects. Build the
 // geometry once per profile. Quantize only when writing a 12-bit zone.
-const matrixEffects=['heart','rings'];
+const matrixEffects=['heart','rings','tree','snowflake','snowfall','countdown','year2027','fireworks'];
 const supportsStyle=(device,style)=>effects.includes(style)&&
  (!matrixEffects.includes(style)||!!profiles[device]?.matrix);
 const figures=new Map();
@@ -1803,6 +1921,104 @@ function figurePixels(p){
   figures.set(p.code,pixels);
  }
  return figures.get(p.code);
+}
+// Holiday figures are functions of clip time. No timer or random state
+// carries across seeks, the offline worker or a second OGG export.
+const largeNumerals={
+ 0:[14,17,17,17,17,17,14],1:[4,12,4,4,4,4,14],2:[14,17,1,2,4,8,31],
+ 3:[30,1,1,14,1,1,30],7:[31,1,2,4,8,8,8]
+};
+const smallNumerals={0:[7,5,5,5,7],2:[7,1,7,4,7],7:[7,1,2,2,2]};
+function drawHoliday(values,p,style,age,beat,energy,opts,frame,reverse){
+ const {gain=.75,speed=1,width=1,bed=.65,tail=180}=opts;
+ const size=p.matrix,c=(size-1)/2,large=size===25,t=frame*speed/60;
+ const hit=Math.max(beat,clamp(1-age*1000/(60*tail))**2);
+ const level=gain*clamp(hit+bed*clamp(energy*5)*(.85+.55*energy));
+ if(level<=0)return;
+ function dot(x,y,v){
+  x=Math.round(x);y=Math.round(y);
+  if(x<0||y<0||x>=size||y>=size)return;
+  const i=y*size+x;
+  if(visible(p,i))values[i]=Math.max(values[i],Math.round(4095*clamp(level*v)));
+ }
+ if(style==='tree'){
+  // A different silhouette for each display keeps the star and trunk distinct.
+  const rows=large?[0,1,2,3,4,2,3,4,5,6,3,4,5,6,7,8,1,1,1]:[0,1,2,1,2,3,2,3,4,0,0];
+  const top=large?4:2;
+  for(let j=0;j<rows.length;j++){
+   const span=rows[j],y=top+j;
+   for(let x=-span;x<=span;x++){
+    const light=(x+2*j+8)%(large?5:3)===0;
+    const glitter=.5+.5*Math.cos(6*t+x*2+j);
+    const edge=Math.abs(x)>span-width;
+    dot(c+x,y,light ? .53+.47*glitter : edge ? .73 : .32+.14*hit);
+   }
+  }
+  dot(c,top-1,1);
+  if(large)for(let i=-1;i<=1;i++){dot(c+i,1,1);dot(c,1+i,1);}
+ }else if(style==='snowflake'){
+  // Draw one branch in each octant. The pulse travels from the centre out.
+  for(const [i,r] of figurePixels(p)){
+   const x=Math.abs(i%size-c),y=Math.abs(Math.floor(i/size)-c);
+   const a=Math.max(x,y),b=Math.min(x,y);
+   const branch=large?(a-b===6&&b<=3)||(a-b===2&&b>=3&&b<=5):
+    (a-b===3&&b===1)||(a===3&&b===2);
+   if(b===0||a===b||branch){
+    const shine=clamp(1-Math.abs(r-(t%1.25)) / (.28*width));
+    dot(i%size,Math.floor(i/size),.60+.4*shine);
+   }
+  }
+ }else if(style==='snowfall'){
+  // Two depths of snow with sub-pixel vertical movement.
+  const count=Math.round(size*1.5*(.55+.45*width));
+  for(let k=0;k<count;k++){
+   const front=k%3===0;
+   const x=(k*7.73+Math.sin(t*1.9+k)*size*.062+size)%size;
+   const y=(k*k*1.37+k*3.7+t*size*(front ? .53 : .26))%(size+2)-1;
+   const v=front?1:.62;
+   dot(x,Math.floor(y),v*(1-(y-Math.floor(y))));dot(x,Math.floor(y)+1,v*(y-Math.floor(y)));
+  }
+ }else if(style==='fireworks'){
+  // Stagger two bursts. Shorter sparks lag behind and fall under gravity.
+  for(let k=0;k<2;k++){
+   const clock=t*1.28+k*.5,u=clock%1,turn=Math.floor(clock);
+   const cx=c*(1+(k?1:-1)*.33),cy=c*(1+.26*Math.sin(turn*4+k*3));
+   const rays=large?14:9;
+   for(let j=0;j<rays;j++){
+    const a=j*2*Math.PI/rays+turn*1.32+k;
+    for(let q=0;q<3;q++){
+     const s=Math.max(0,u-q*.067*width);
+     const r=c*(.95+.18*Math.cos(j*7))*(1-(1-s)**2);
+     dot(cx+r*Math.cos(a),cy+r*Math.sin(a)+c*.42*s*s,(1-u**2)*(1-q*.33));
+    }
+   }
+  }
+ }else{
+  // Keep text upright when direction reverses. Only the sweep changes direction.
+  const phase=t%4;
+  function digit(value,x,y,compact=false,scale=1){
+   const rows=(compact?smallNumerals:largeNumerals)[value],w=compact?3:5;
+   for(let j=0;j<rows.length*scale;j++)for(let i=0;i<w*scale;i++){
+    if(!(rows[Math.floor(j/scale)]&(1<<(w-1-Math.floor(i/scale)))))continue;
+    const sweep=clamp(1-Math.abs((reverse?size-1-x-i:x+i)/size*1.5-(t%2))/(.28*width));
+    dot(x+i,y+j,.78+.22*sweep);
+   }
+  }
+  if(style==='countdown'&&phase<3){
+   digit(3-Math.floor(phase),large?7:4,large?5:3,false,large?2:1);
+   for(const [i,r] of figurePixels(p)){
+    if(r<1-.085*width)continue;
+    const angle=Math.atan2(i%size-c,c-Math.floor(i/size))/(Math.PI*2);
+    if((1+(reverse?-angle:angle))%1<1-phase%1)dot(i%size,Math.floor(i/size),.65);
+   }
+  }else{
+   // The 13×13 mask fits two rows of 3×5 type. A single row loses the corners.
+   for(let k=0;k<4;k++){
+    const x=large?1+6*k:3+4*(k%2),y=large?9:1+6*Math.floor(k/2);
+    digit('2027'[k],x,y,!large);
+   }
+  }
+ }
 }
 function drawFigure(values,p,style,age,beat,energy,opts){
  const {gain=.75,tail=180,width=1,speed=1,bed=.65}=opts;
@@ -2019,7 +2235,7 @@ function renderManual(device, events, clipStart, count) {
 function render(bands,opts={}){
  const device=opts.device||'pong',p=Object.hasOwn(profiles,device)?profiles[device]:null;if(!p)throw Error('Неизвестная модель');
  // Share one onset envelope and one legacy buffer across the entire cycle.
- const fixed=opts.style||'wave',styleAt=opts.cycle?cycleClock(opts.cycle).styleAt:null;
+ const fixed=opts.style||'wave',clock=opts.cycle?cycleClock(opts.cycle):null,styleAt=clock?.styleAt;
  if(!supportsStyle(device,fixed)||opts.cycle?.steps.some(s=>!supportsStyle(device,s.style)))throw Error('Invalid pattern for device');
  const base=renderPattern(bands,newPattern(fixed)?{...opts,style:'wave'}:opts,styleAt);
  const {gain=.75,shift=0,tail=180,bass=1,mid=1,treble=1,speed=1,width=1,contrast=1,direction='forward',mixer=[],bed=.65}=opts;
@@ -2028,6 +2244,12 @@ function render(bands,opts={}){
  if(!styleAt&&!newPattern(fixed)&&passThrough)return base;
  const n=base.count,d=Math.round(shift*60/1000),r=rhythmData(base.markers,n,tail);
  const reverseMap=Int32Array.from({length:p.zones},(_,i)=>i);
+ // Entering a countdown in a bar sequence always starts at 3, even on a seek.
+ let stepStart;
+ if(clock&&opts.cycle.steps.some(step=>step.style==='countdown')){
+  stepStart=new Int32Array(n);
+  for(let f=1;f<n;f++)stepStart[f]=clock.indexAt(f)===clock.indexAt(f-1)?stepStart[f-1]:f;
+ }
  if(p.matrix){for(let i=0;i<p.zones;i++)reverseMap[i]=Math.floor(i/p.matrix)*p.matrix+(p.matrix-1-i%p.matrix);}
  else for(const {ids} of groups)ids.forEach((id,i)=>reverseMap[id]=ids[ids.length-1-i]);
  const row=f=>{
@@ -2036,12 +2258,18 @@ function render(bands,opts={}){
   const style=styleAt?styleAt(f):fixed;
   if(passThrough&&!newPattern(style))return base.row(f);
   const beat=r.beat(f),event=r.events[f],age=r.ages[f];
+  const reverse=direction==='reverse'||(direction==='pingpong'&&event>=0&&event%2===1);
+  const numeral=style==='countdown'||style==='year2027';
   let original;
   if(newPattern(style)){
    original=new Uint16Array(p.zones);
    if(matrixEffects.includes(style)){
     const energy=clamp(bands[0][src]*bass*.72+bands[1][src]*mid*.23+bands[2][src]*treble*.05);
-    drawFigure(original,p,style,age,beat,energy,opts);
+    if(style==='heart'||style==='rings')drawFigure(original,p,style,age,beat,energy,opts);
+    else{
+     const frame=style==='countdown'&&stepStart?f-stepStart[f]:src;
+     drawHoliday(original,p,style,age,beat,energy,opts,frame,reverse);
+    }
    }else{
     const pos=clamp(age*speed/Math.max(10,tail*60/1000));
     const set=(id,q,gi)=>{
@@ -2057,12 +2285,11 @@ function render(bands,opts={}){
     }));
    }
   }else original=base.row(f);
-  const reverse=direction==='reverse'||(direction==='pingpong'&&event>=0&&event%2===1);
   const sources={bass:clamp(bands[0][src]*bass),mid:clamp(bands[1][src]*mid),treble:clamp(bands[2][src]*treble),beat,off:0};
   groups.forEach(({ids},gi)=>{
    const mix=mixer[gi]||{source:'pattern',level:100},level=clamp(mix.level/100,0,1);
    for(const id of ids){
-    let v=mix.source==='pattern'?original[reverse?reverseMap[id]:id]/4095:(sources[mix.source]||0)*gain;
+    let v=mix.source==='pattern'?original[reverse&&!numeral?reverseMap[id]:id]/4095:(sources[mix.source]||0)*gain;
     // Gamma/contrast preserves master gain and zero values.
     if(contrast!==1&&gain>0)v=Math.pow(clamp(v/gain),contrast)*gain;
     output[id]=Math.round(4095*clamp(v*level));
@@ -2185,7 +2412,7 @@ async function exportOgg(createEncoder,pcm,sr,light,title,progress=()=>{}){
   const [author,custom1]=await Promise.all([packed(csv),packed(light.markers.length?light.markers.join(',')+',':'0-0,')]);
   return muxOpus(packets,channels,skip,n,{TITLE:title,ALBUM:'GlyphBeat Studio',COMPOSER:'v1-'+p.code+' Glyph Composer',CUSTOM2:p.zones+'cols',AUTHOR:author,CUSTOM1:custom1});
 }
-return {cues,analyze,supportsStyle,cycleClock,render,renderManual,mixLayers,exportOgg,clamp,pageCRC,profiles,visible,estimateTempo,zoneGroups};
+return {cues,analyze,matrixEffects,supportsStyle,cycleClock,render,renderManual,mixLayers,exportOgg,clamp,pageCRC,profiles,visible,estimateTempo,zoneGroups};
 })();
 if(typeof module!=='undefined')module.exports=Core;
 
@@ -2217,11 +2444,48 @@ const wave=$('wave'),over=$('overlay'),timeLine=$('timeline'), status=(key,...ar
 // Alpha 4.1 — UI localization only; engine and preset identifiers remain unchanged.
 const I18N={
   "ru": {
+    "quickMode": "Быстрый старт",
+    "studioMode": "Студия",
+    "viewMode": "Режим редактора",
+    "quickHint": "Выбери телефон, загрузи трек и примерь пресет.",
+    "studioHint": "Настрой отдельные зоны, слои и вспышки на таймлайне.",
+    "modeLocked": "Чтобы вернуться в быстрый режим, выбери подсветку «Авто».",
+    "clipLength": "Длина фрагмента",
+    "short8": "8 с",
+    "short15": "15 с",
+    "short30": "30 с",
+    "saveShare": "Скачать пресет без музыки",
+    "shareLink": "Скопировать ссылку на пресет",
+    "presetLink": "Ссылка на пресет",
+    "linkCopied": "Ссылка скопирована. Музыка и имя файла остаются на устройстве.",
+    "copyManually": "Выдели ссылку и скопируй её.",
+    "linkInvalid": "Не удалось прочитать пресет. Проверь ссылку.",
+    "offerSummary": "Пресет для {0} · {1}.",
+    "offerAudio": "Загрузи трек или демо, затем примени пресет.",
+    "offerHint": "Применить эти настройки подсветки?",
+    "acceptPreset": "Применить пресет",
+    "dismissPreset": "Закрыть",
+    "exampleNote": "Это пример. Сохрани проект в Студии, чтобы не потерять изменения.",
     "libTitle": "Библиотека пресетов",
     "metricsTitle": "Конфиденциальность и статистика",
     "metricsNote": "В онлайн-редакторе Umami Cloud (ЕС) учитывает открытия, загрузку демо и своих треков, выбранные модели, предпрослушивания, результаты экспорта и активное время. Музыка, имена файлов и проекты остаются на устройстве. Do Not Track и Global Privacy Control отключают аналитику. В офлайн-версии из ZIP счётчика нет.",
     "option_heart": "Сердце",
     "option_rings": "Кольца",
+    "holidayTheme": "Новогоднее оформление",
+    "holidayLights": "Гирлянда",
+    "holidayPulse": "Праздничный пульс",
+    "option_tree": "Ёлка",
+    "hint_tree": "Гирлянды мерцают на ветках в такт музыке.",
+    "option_snowflake": "Снежинка",
+    "hint_snowflake": "По лучам снежинки бежит свет. Скорость меняет частоту волны.",
+    "option_snowfall": "Снегопад",
+    "hint_snowfall": "Два слоя снега. Ширина меняет число снежинок, скорость — темп падения.",
+    "option_countdown": "Обратный отсчёт",
+    "hint_countdown": "3, 2, 1, 2027. При скорости 100% каждый шаг длится секунду.",
+    "option_year2027": "2027",
+    "hint_year2027": "Год подсвечивается в такт музыке. На маленькой матрице цифры идут в два ряда.",
+    "option_fireworks": "Фейерверк",
+    "hint_fireworks": "Вспышки рассыпаются на искры. Ширина меняет длину следа.",
     "hint_heart": "Сердце пульсирует в такт. Ширина меняет размер, скорость задаёт время сжатия.",
     "hint_rings": "На каждом ударе два кольца расходятся из центра. Настрой скорость и толщину линий.",
     "boostView": "Усилить вспышки",
@@ -2232,7 +2496,7 @@ const I18N={
     "receiptPrivacy": "Отчёт на GitHub будет публичным. Укажи модель, версию Nothing OS и результаты. Не прикладывай контакты и музыку.",
     "reportDevice": "Сообщить о проверке ↗",
     "compatibility": "Совместимость ↗",
-    "testedPhone2": "Проверено в 6.1",
+    "testedPhone2": "Проверено в 6.2",
     "receiptComposer": "Перенеси OGG из загрузок в Ringtones/Compositions во внутренней памяти. Открой библиотеку Glyph Composer.",
     "receiptSystem": "В системных настройках мелодии звонка выбери OGG из загрузок. Этот способ пока экспериментальный.",
     "matrixNotice": "Нажми «Крупный план», чтобы рассмотреть пиксели. Импорт и воспроизведение пока экспериментальные.",
@@ -2346,7 +2610,7 @@ const I18N={
     "cancelExport": "Отменить экспорт",
     "exportProgress": "Экспорт OGG · {0}%",
     "exportCancelled": "Экспорт отменён.",
-    "previewPhone2": "На Phone (2) в 6.1 проверены звук и свет в Glyph Composer и при звонке на заблокированный телефон.",
+    "previewPhone2": "На Phone (2) проверили звук и подсветку при входящих звонках с рингтонами из 6.2.",
     "previewOther": "Схема выбранной модели. Профиль ожидает проверки на телефоне.",
     "importSystem": "Сохрани OGG на телефоне и выбери его через системные настройки мелодии звонка. Совместимость зависит от Nothing OS.",
     "importComposer": "Перенеси OGG в Ringtones/Compositions во внутренней памяти и открой библиотеку Glyph Composer.",
@@ -2533,11 +2797,48 @@ const I18N={
     "designTag": "СВЕТ"
   },
   "en": {
+    "quickMode": "Quick Create",
+    "studioMode": "Studio",
+    "viewMode": "Editor view",
+    "quickHint": "Choose your phone, load a track and try a preset.",
+    "studioHint": "Edit individual zones, layers and flashes on the timeline.",
+    "modeLocked": "Select Auto lighting to return to Quick Create.",
+    "clipLength": "Clip duration",
+    "short8": "8 s",
+    "short15": "15 s",
+    "short30": "30 s",
+    "saveShare": "Save preset without audio",
+    "shareLink": "Copy preset link",
+    "presetLink": "Preset link",
+    "linkCopied": "Link copied. Audio and file names stay on this device.",
+    "copyManually": "Select the link and copy it.",
+    "linkInvalid": "Could not read the preset. Check the link.",
+    "offerSummary": "Preset for {0} · {1}.",
+    "offerAudio": "Load your track or a demo, then apply the preset.",
+    "offerHint": "Apply these lighting settings?",
+    "acceptPreset": "Apply preset",
+    "dismissPreset": "Dismiss",
+    "exampleNote": "This is a sample. Save your project in Studio to keep changes.",
     "libTitle": "Preset library",
     "metricsTitle": "Privacy and usage statistics",
     "metricsNote": "Umami Cloud (EU) counts online editor opens, demo and audio loads, selected models, previews, export results and active time. Audio, file names and projects stay on your device. Do Not Track and Global Privacy Control disable analytics. The offline ZIP contains no tracker.",
     "option_heart": "Heart",
     "option_rings": "Rings",
+    "holidayTheme": "Holiday decorations",
+    "holidayLights": "Christmas Lights",
+    "holidayPulse": "Holiday Pulse",
+    "option_tree": "Tree",
+    "hint_tree": "Tree lights twinkle to the beat.",
+    "option_snowflake": "Snowflake",
+    "hint_snowflake": "A wave runs along the branches. Speed controls how often it passes.",
+    "option_snowfall": "Snowfall",
+    "hint_snowfall": "Two layers of drifting snow. Width controls density and speed controls the fall.",
+    "option_countdown": "Countdown",
+    "hint_countdown": "3, 2, 1, 2027. Each step lasts one second at 100% speed.",
+    "option_year2027": "2027",
+    "hint_year2027": "The year lights up on the beat. The small display shows two rows of digits.",
+    "option_fireworks": "Fireworks",
+    "hint_fireworks": "Bursts scatter into sparks. Width controls the trail length.",
     "hint_heart": "The heart pulses on each beat. Width changes its size and speed controls how fast it settles.",
     "hint_rings": "Beats send two rings out from the centre. Adjust their speed and thickness.",
     "boostView": "Boost preview",
@@ -2548,7 +2849,7 @@ const I18N={
     "receiptPrivacy": "Reports on GitHub are public. Include the model, Nothing OS version and results. Leave out contact details and music files.",
     "reportDevice": "Report a test ↗",
     "compatibility": "Device support ↗",
-    "testedPhone2": "Tested in 6.1",
+    "testedPhone2": "Tested in 6.2",
     "receiptComposer": "Copy the OGG from Downloads to Ringtones/Compositions in internal storage. Open the Glyph Composer library.",
     "receiptSystem": "In the system ringtone settings, select the OGG from Downloads. This method is experimental.",
     "matrixNotice": "Choose Close-up to inspect the pixels. Import and playback are experimental.",
@@ -2662,7 +2963,7 @@ const I18N={
     "cancelExport": "Cancel export",
     "exportProgress": "Exporting OGG · {0}%",
     "exportCancelled": "Export cancelled.",
-    "previewPhone2": "On Phone (2), 6.1 passed sound and light checks in Glyph Composer and during locked-screen calls.",
+    "previewPhone2": "Ringtones exported from 6.2 played with sound and lights on incoming calls on Phone (2).",
     "previewOther": "Schematic preview. This profile awaits a physical device test.",
     "importSystem": "Save the OGG on the phone and select it in system ringtone settings. Compatibility depends on Nothing OS.",
     "importComposer": "Move the OGG to Ringtones/Compositions in internal storage and open the Glyph Composer library.",
@@ -3052,6 +3353,8 @@ function refreshDeviceInfo(){
 let receiptDevice='';
 function showReceipt(device=''){
  receiptDevice=device;
+ $('receiptGuide').hidden=device!=='pong';
+ $('receiptGuide').href=$('composerGuide').href+'#install';
  $('receipt').hidden=!device;
  if(!device)return;
  const p=Core.profiles[device];
@@ -3104,6 +3407,7 @@ function parseTime(raw){
  return NaN;
 }
 function syncFields(){
+ quickDurations();
  $('start').value=time(left);$('end').value=time(right);
  refreshSelectionInfo();
 }
@@ -3256,8 +3560,8 @@ function syncLightLabels(){
   document.querySelector('[data-for="'+id+'"]').textContent=id==='shift'?(x>0?'+':'')+x+' '+t('ms'):id==='tail'?x+' '+t('ms'):x+'%';
  }
  const styles=cycle?.enabled?cycle.steps.map(step=>step.style):[$('style').value];
- $('figures').hidden=!!cycle?.enabled||!Core.profiles[$('device').value].matrix;
- for(const key of ['heart','rings'])$('fig-'+key).setAttribute('aria-pressed',String(styles[0]===key));
+ $('figures').hidden=(!simpleView&&!!cycle?.enabled)||!Core.profiles[$('device').value].matrix;
+ for(const key of Core.matrixEffects)$('fig-'+key).setAttribute('aria-pressed',String(!cycle?.enabled&&styles[0]===key));
  $('bed').disabled=styles.every(style=>style==='spectrum');
  $('speed').disabled=styles.every(style=>['pulse','spectrum','alternate'].includes(style));
  $('width').disabled=styles.every(style=>['pulse','spectrum','breath','alternate'].includes(style));
@@ -3271,7 +3575,7 @@ function refine(){
 }
 function refreshPlayButtons(){
  const caption=t(playing?'pause':'play');
- $('play').textContent=caption;
+ $('mobilePlay').textContent=$('play').textContent=caption;
  $('seqPlay').textContent=caption;
  $('libPlay').textContent=$('layerPlay').textContent=$('cyclePlay').textContent=caption;
 }
@@ -3811,6 +4115,7 @@ function replaceTracks(parsed){
  nextEventId=parsed.id;selectedEvent=0;histories.clear();rendered=null;eventMessage='';
 }
 function persistTracks(){
+ if(exampleMode)return;
  if(!trackKey)return;
  try{
   const mix=(libraryApplied||usesLayerSettings())?{layers,preset:currentPreset(),...(libraryApplied?{libraryApplied:true}:{}),...(cycle||libraryApplied?{clip:[left,right]}:{}),...(cycle?{cycle}:{})}:{};
@@ -3821,6 +4126,7 @@ function persistTracks(){
 }
 function recoverTracks(){
  draftNotice='';
+ if(exampleMode){draftNotice='exampleNote';return;}
  if(!trackKey)return;
  try{
   const read=id=>localStorage.getItem('glyphbeat.manual.v3.'+id) ?? localStorage.getItem('glyphbeat.manual.v2.'+id) ?? localStorage.getItem('glyphbeat.manual.v1.'+id);
@@ -3884,6 +4190,9 @@ $('projectOpen').onclick=()=>$('projectFile').click();
 $('projectFile').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';
  if(!file||!audio)return;
+ await openProject(file);
+};
+async function openProject(file){
  const version=dataVersion;
  try{
   if(file.size>16*1024*1024)throw Error(I18N.ru.errProjectLarge);
@@ -3911,7 +4220,7 @@ $('projectFile').onchange=async e=>{
   cursor=obj.cursor;select(...bounds,false,false);seedEventAtCursor();view(right-left,left);persistTracks();refreshEditor();
   status('projectLoaded');
  }catch(err){status('projectError',err);}
-};
+}
 
 function ask(key,...args){
  const panel=$('question');
@@ -4027,6 +4336,7 @@ function manualLight() {
  return light;
 }
 function refreshEditor() {
+ quickUI();
  $('projectOpen').disabled=$('projectSave').disabled=!audio;
  $('draftStatus').textContent=draftNotice?t(draftNotice):'';showDrafts();
  $('undoEvent').disabled=!historyForDevice().past.length;
@@ -4118,6 +4428,7 @@ function stereoBuffer(buf) {
  return out;
 }
 function load(buf,name,initial=15,fileName='',draftId='',file=null,old=''){
+ exampleMode=openingExample&&!fileName;
  clearReceipt();figureBackup=null;resetLibrary();sourceFile=file;legacyKey=old;
  ++playVersion;stop(false);audio=stereoBuffer(buf);peaks=buildPeaks();cursor=0;
  grid={...gridDefaults};gridBar=0;pageStart=0;taps=[];gridNotice='';layers=defaultLayers();cycle=null;editLayer='manual';syncLightLabels();
@@ -4211,8 +4522,13 @@ $('pan').oninput=()=>view(viewSpan,Number($('pan').value)*(dur()-viewSpan)/1000)
 $('loop').onchange=()=>{if(playing){++playVersion;stop();play();}};
 for(const id of Object.keys(defaults))$(id).oninput=refine;
 $('style').onchange=()=>{if(figureBackup)figureBackup.style='wave';refine();};
-for(const key of ['heart','rings'])$('fig-'+key).onclick=()=>{
- if(cycle?.enabled||!Core.supportsStyle($('device').value,key))return;
+for(const key of Core.matrixEffects)$('fig-'+key).onclick=()=>{
+ if(!Core.supportsStyle($('device').value,key))return;
+ if(cycle?.enabled){
+  // Quick Create hides the cycle switch. Preserve the previous preset for Undo.
+  if(simpleView)usePreset(factoryPreset({key:'option_'+key,style:key},$('device').value));
+  return;
+ }
  $('style').value=key;refine();
  if(libraryApplied||usesLayerSettings())persistTracks();
 };
@@ -4251,6 +4567,16 @@ const factoryPresets=[
   steps:[['wave',2],['fill',1],['mirror',1]],dots:[0,34,85,8,0]},
  {key:'libRush',style:'cascade',direction:'pingpong',values:{gain:85,sens:70,tail:200,bed:10,width:95,speed:135,contrast:140},
   steps:[['cascade',1],['pulse',1],['alternate',1],['chase',1]],dots:[1,5,21,85,127]}
+];
+// The same three choices on every phone, adapted to the hardware.
+// Strip settings reproduce the Phone (2) Wave / Pulse / Alternate shoot.
+const holidayPresets=[
+ {key:'option_snowfall',style:'wave',figure:'snowfall',values:{tail:440,speed:80,width:125,bed:65,contrast:90},
+  dots:[34,8,65,20,2]},
+ {key:'holidayPulse',style:'pulse',figure:'snowflake',values:{tail:340,gain:85,sens:60,bass:125,bed:60,width:120},
+  dots:[8,8,107,20,16]},
+ {key:'holidayLights',style:'alternate',figure:'tree',values:{tail:300,sens:60,bed:55,contrast:95},
+  dots:[65,34,28,42,8]}
 ];
 function factoryPreset(item,device){
  const mixer=defaultMixer(device);
@@ -4306,9 +4632,11 @@ function libraryStatus(key,...args){
  if(key)renderMessage('libStatus',libraryMessage);else $('libStatus').textContent='';
 }
 function resetLibrary(){
+ $('presetUrl').hidden=true;
  libraryApplied=false;previousPreset=null;libraryStatus('');$('libName').value='';$('libSearch').value='';
 }
 function syncPresetChoice(){
+ $('presetUrl').hidden=true;
  const signature=fingerprint(portablePreset());
  for(const {button,match} of libraryCards)button.setAttribute('aria-pressed',String(match===signature));
  $('libUndo').disabled=!previousPreset||!audio;
@@ -4368,6 +4696,7 @@ function presetButton(p,dots){
  if(dots)button.append(presetIcon(dots));
  title.textContent=p.name;
  sub.textContent=p.cycle?.enabled?t('libBars',p.cycle.steps.reduce((n,x)=>n+x.bars,0)):t('option_'+p.style);
+ if(!p.cycle?.enabled&&p.style==='snowfall'&&p.name===sub.textContent)sub.textContent='Glyph Matrix';
  button.title=p.cycle?.enabled?p.cycle.steps.map(step=>t('option_'+step.style)+' × '+step.bars).join(' → '):t('hint_'+p.style);
  button.append(title,sub);
  button.onclick=()=>usePreset(p);
@@ -4398,6 +4727,15 @@ function showLibrary(){
   }
  }else for(const item of factoryPresets)host.append(presetButton(factoryPreset(item,device),item.dots));
  $('libEmpty').textContent=libraryCards.length?'':t(entries.length?'libNoMatch':'libEmpty');
+ $('holidaySet').hidden=savedView;
+ $('holidayCards').replaceChildren();
+ if(!savedView)for(const item of holidayPresets){
+  const matrix=Core.profiles[device].matrix;
+  const style=matrix?item.figure:item.style;
+  const values=matrix?item.values:{gain:85,bed:32,contrast:120,tail:style==='alternate'?140:180};
+  const preset=factoryPreset({key:item.key,style,values},device);
+  $('holidayCards').append(presetButton(preset,item.dots));
+ }
  if(libraryMessage)renderMessage('libStatus',libraryMessage);
  syncPresetChoice();
 }
@@ -4449,6 +4787,131 @@ $('presetFile').onchange=async e=>{
  }catch(err){libraryStatus('statusPresetError',err);status('statusPresetError',err);}
 };
 $('reset').onclick=()=>{for(const [id,v] of Object.entries(defaults))$(id).value=v;$('direction').value='forward';buildMixer(defaultMixer($('device').value));refine();if(libraryApplied||usesLayerSettings())persistTracks();};
+const hostedEditor=true;
+// UI density only. Never rewrite a layered or manual project to enter Quick Create.
+let exampleMode=false, openingExample=false;
+let simpleView=true, sharedPreset=null, invalidLink=false;
+function quickUI(){
+ const canSimplify=$('lightMode').value==='auto';
+ if(!canSimplify)simpleView=false;
+ $('quickMode').disabled=!canSimplify;
+ $('quickMode').setAttribute('aria-pressed',String(simpleView));
+ $('studioMode').setAttribute('aria-pressed',String(!simpleView));
+ $('modeHint').textContent=t(!canSimplify?'modeLocked':simpleView?'quickHint':'studioHint');
+ $('editor').dataset.simple=String(simpleView);
+ const firstLoad=audio&&$('editor').dataset.ready!=='true';
+ $('editor').dataset.ready=String(!!audio);
+ if(firstLoad)requestAnimationFrame(()=>paintWave());
+ $('mobileExport').disabled=!audio;
+ $('mobileExport').textContent=t(busy?'cancelExport':'download');
+ $('mobilePlay').disabled=!audio;
+ $('presetShare').disabled=manualMode();
+ $('presetShare').textContent=t(hostedEditor?'shareLink':'saveShare');
+ showPresetOffer();
+ quickDurations();
+}
+function quickDurations(){
+ for(const seconds of [8,15,30]){
+  const button=$('clip'+seconds);
+  button.disabled=!audio||dur()+1e-6<seconds;
+  button.setAttribute('aria-pressed',String(!!audio&&Math.abs(right-left-seconds)<1e-6));
+ }
+}
+function setView(simple){
+ if(simple&&$('lightMode').value!=='auto')return;
+ simpleView=simple;
+ syncLightLabels();
+ if(simple){
+  savedView=false;$('presetLibrary').open=true;
+  showLibrary();
+ }
+ quickUI();
+ paintWave();
+}
+$('quickMode').onclick=()=>setView(true);
+$('studioMode').onclick=()=>setView(false);
+for(const seconds of [8,15,30]){
+ $('clip'+seconds).onclick=()=>{
+  if(!audio||dur()<seconds)return;
+  const from=Math.min(left,dur()-seconds);
+  ++playVersion;stop();select(from,from+seconds,true);view(dur(),0);
+ };
+}
+$('mobilePlay').onclick=play;
+$('mobileExport').onclick=async()=>{
+ if(busy){$('cancelExport').click();return;}
+ if(!audio)return;
+ await $('exp').onclick();
+ if(simpleView)($('receipt').hidden?$('status'):$('receipt')).scrollIntoView?.({block:'center'});
+};
+
+// A link contains only canonical auto-effect settings. Audio, filenames, preset
+// names, timing, manual tracks and all unknown fields stay off the URL.
+function presetToken(){
+ const json=JSON.stringify(readPortable(portablePreset('')));
+ return btoa(json).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+}
+function parseToken(value){
+ if(!/^[A-Za-z0-9_-]{1,4096}$/.test(value))throw Error();
+ const data=JSON.parse(atob(value.replaceAll('-','+').replaceAll('_','/')));
+ if(data?.version!==3||data.name!=='')throw Error();
+ return readPortable(data);
+}
+$('presetShare').onclick=async()=>{
+ if(manualMode())return;
+ if(!hostedEditor){
+  download(JSON.stringify(readPortable(portablePreset('')),null,2),'GlyphBeat.glyphbeat-preset.json','application/json');
+  return;
+ }
+ const url=$('presetUrl');
+ url.hidden=true;
+ try{
+  const link='https://glyphbeat.com/editor.html#preset-'+lang+'-'+presetToken();
+  try{await navigator.clipboard.writeText(link);libraryStatus('linkCopied');}
+  catch{url.value=link;url.hidden=false;url.focus();url.select?.();libraryStatus('copyManually');}
+ }catch{libraryStatus('linkInvalid');}
+};
+function showPresetOffer(){
+ $('presetOffer').hidden=!sharedPreset&&!invalidLink;
+ $('acceptPreset').hidden=!sharedPreset;
+ $('acceptPreset').disabled=!audio||busy||$('lightMode').value!=='auto';
+ if(invalidLink)$('offerText').textContent=t('linkInvalid');
+ if(!sharedPreset)return;
+ const p=sharedPreset;
+ const effects=p.cycle?.enabled?p.cycle.steps.map(s=>t('option_'+s.style)+' × '+s.bars).join(' → '):t('option_'+p.style);
+ $('offerText').textContent=t('offerSummary',Core.profiles[p.device].name,effects)+' '+
+   t(!audio?'offerAudio':$('lightMode').value==='auto'?'offerHint':'modeLocked');
+}
+function dismissPreset(){
+ sharedPreset=null;invalidLink=false;showPresetOffer();
+ if(globalThis.location?.hash?.startsWith('#preset-')){
+  try{history.replaceState(null,'',location.pathname+location.search);}catch{}
+ }
+}
+$('dismissPreset').onclick=dismissPreset;
+$('acceptPreset').onclick=async()=>{
+ if(!audio||!sharedPreset||busy||$('lightMode').value!=='auto')return;
+ const p=sharedPreset,device=$('device').value,revision=dataVersion;
+ if(device!==p.device&&!await ask('libSwitch',Core.profiles[p.device].name))return;
+ if(p!==sharedPreset||revision!==dataVersion||device!==$('device').value||busy||$('lightMode').value!=='auto')return;
+ usePreset(p);dismissPreset();libraryStatus('libImported');
+};
+
+const holidayKey='glyphbeat.holiday.2027';
+function setHolidayTheme(on){
+ document.documentElement.dataset.holiday=on?'on':'off';
+ $('holidaySwitch').setAttribute('aria-pressed',String(on));
+}
+let holidayOn=true;
+try{holidayOn=localStorage.getItem(holidayKey)!=='off';}catch{}
+setHolidayTheme(holidayOn);
+$('holidaySwitch').hidden=false;
+$('holidaySwitch').onclick=()=>{
+ const on=$('holidaySwitch').getAttribute('aria-pressed')!=='true';
+ setHolidayTheme(on);
+ try{localStorage.setItem(holidayKey,on?'on':'off');}catch{}
+};
+
 buildMixer();syncLightLabels();paintWave();
 $('lang-en').onclick=()=>applyLanguage('en');$('lang-ru').onclick=()=>applyLanguage('ru');
 applyLanguage(lang,false);
@@ -4532,7 +4995,7 @@ $('exp').onclick=async()=>{
    if(!await ask('confirmDark') || version!==dataVersion || device!==$('device').value || busy)return;
   }
  }
- showReceipt();busy=true;$('exp').disabled=true;$('cancelExport').hidden=false;$('cancelExport').disabled=false;
+ showReceipt();busy=true;quickUI();$('exp').disabled=true;$('cancelExport').hidden=false;$('cancelExport').disabled=false;
  const task={cancelled:false,abort:null};exportTask=task;
  const revision=dataVersion,from=left,to=right;
  const exportSource=demoLoaded?'demo':'audio';
@@ -4574,13 +5037,14 @@ $('exp').onclick=async()=>{
   if(task.cancelled)status('exportCancelled');
   else {if(!task.completed)measure('export_error',device,exportSource);status('statusExportError',e);}
  }
- finally{busy=false;exportTask=null;$('exp').disabled=false;$('cancelExport').hidden=true;}
+ finally{busy=false;quickUI();exportTask=null;$('exp').disabled=false;$('cancelExport').hidden=true;}
 };
 
 // File previews can render HTML without ever running this module.
 $('editor').hidden=false;
 $('languageSwitch').hidden=false;
 $('startupHelp').hidden=true;
+$('modeBar').hidden=false;
 // No network dependency for opening, editing or exporting. Only pass fixed labels.
 function connectMetrics(){
  const skip=()=>{};
@@ -4601,12 +5065,37 @@ function connectMetrics(){
  }catch{return skip;}
 }
 const measure=connectMetrics();
-const demoLink=globalThis.location?.hash;
-const openDemo=demoLink==='#demo-ru'||demoLink==='#demo-en';
-if(openDemo)applyLanguage(demoLink.slice(-2),false);
+const launchHash=globalThis.location?.hash||'';
+const route=launchHash.length<=4120&&/^#(demo|make|studio|preset|tide|beat|layers|cycle)-(ru|en)(?:-(.*))?$/.exec(launchHash);
+if(route&&(route[1]==='preset'||route[3]===undefined)){
+ applyLanguage(route[2],false);
+ if(route[1]==='studio')setView(false);
+ if(route[1]==='preset'){
+  try{sharedPreset=parseToken(route[3]||'');}catch{invalidLink=true;}
+  showPresetOffer();
+ }
+}
 measure('editor_open');
-if(openDemo){
- $('demo').onclick().catch(e=>status('statusFileError',e));
+if(route&&route[3]===undefined){
+ if(route[1]==='demo')$('demo').onclick().catch(e=>status('statusFileError',e));
+ const examples={"beat":{"format":"GlyphBeatStudioProject","version":1,"source":"builtin-demo-v1","sourceName":"GlyphBeat Demo","title":"Phone2 Beat Check 4.3","clip":[0,4],"cursor":0,"mode":"manual","loop":false,"preset":{"format":"GlyphBeatStudioPreset","version":2,"device":"pong","style":"wave","direction":"forward","mixer":[{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100}],"values":{"gain":75,"sens":50,"tail":180,"shift":0,"bass":100,"mid":100,"treble":100,"bed":65,"speed":100,"width":100,"contrast":100}},"tracks":{"pong":[{"group":0,"start":0,"end":0.25,"level":100},{"group":2,"start":0.5,"end":0.75,"level":100},{"group":4,"start":1,"end":1.25,"level":100},{"group":0,"start":2,"end":2.25,"level":100},{"group":2,"start":2.5,"end":2.75,"level":100},{"group":4,"start":3,"end":3.25,"level":100},{"group":0,"start":3.5,"end":3.75,"level":100},{"group":2,"start":3.5,"end":3.75,"level":100},{"group":4,"start":3.5,"end":3.75,"level":100}]},"sequencer":{"bpm":120,"division":2,"level":100}},"layers":{"format":"GlyphBeatStudioProject","version":2,"source":"builtin-demo-v1","sourceName":"GlyphBeat Demo","title":"Phone2 Layers Check 5.0","clip":[0,4],"cursor":0,"mode":"layers","loop":false,"preset":{"format":"GlyphBeatStudioPreset","version":2,"device":"pong","style":"chase","direction":"forward","mixer":[{"source":"off","level":100},{"source":"off","level":100},{"source":"pattern","level":100},{"source":"off","level":100},{"source":"off","level":100}],"values":{"gain":100,"sens":50,"tail":380,"shift":0,"bass":100,"mid":100,"treble":100,"bed":0,"speed":100,"width":140,"contrast":100}},"tracks":{"pong":[{"group":0,"start":2,"end":2.25,"level":100},{"group":4,"start":2.5,"end":2.75,"level":100},{"group":2,"start":3,"end":3.25,"level":100},{"group":0,"start":3.5,"end":3.75,"level":100},{"group":2,"start":3.5,"end":3.75,"level":100},{"group":4,"start":3.5,"end":3.75,"level":100}]},"sequencer":{"bpm":120,"division":2,"level":100},"layers":{"auto":{"enabled":true,"level":40},"manual":{"enabled":true,"level":100}}},"cycle":{"format":"GlyphBeatStudioProject","version":3,"source":"builtin-demo-v1","sourceName":"GlyphBeat Demo","title":"Phone2 Cycle Check 5.1","clip":[0,12],"cursor":0,"mode":"layers","loop":false,"preset":{"format":"GlyphBeatStudioPreset","version":2,"device":"pong","style":"chase","direction":"forward","mixer":[{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100}],"values":{"gain":100,"sens":50,"tail":380,"shift":0,"bass":100,"mid":100,"treble":100,"bed":15,"speed":100,"width":150,"contrast":100}},"tracks":{"pong":[{"group":0,"start":5.5,"end":5.75,"level":100},{"group":2,"start":5.5,"end":5.75,"level":100},{"group":4,"start":5.5,"end":5.75,"level":100},{"group":0,"start":11.5,"end":11.75,"level":100},{"group":2,"start":11.5,"end":11.75,"level":100},{"group":4,"start":11.5,"end":11.75,"level":100}]},"sequencer":{"bpm":120,"division":2,"level":100},"layers":{"auto":{"enabled":true,"level":75},"manual":{"enabled":true,"level":100}},"cycle":{"enabled":true,"steps":[{"style":"chase","bars":1},{"style":"spectrum","bars":1},{"style":"alternate","bars":1}]}}};
+async function openExample(key){
+ // Isolate example edits from the user's regular demo draft. No remote media.
+ openingExample=true;
+ try{await $('demo').onclick();}finally{openingExample=false;}
+ if(!exampleMode)return;
+ if(key==='tide'){
+  select(0,8,true);view(8,0);
+  usePreset(factoryPreset(factoryPresets.find(p=>p.key==='libTide'),'pong'));
+  $('title').value='Phone2 Tide 6';
+ }else{
+  const json=JSON.stringify(examples[key]);
+  await openProject(new Blob([json]));
+ }
+}
+if(route[1]==='tide'||Object.hasOwn(examples,route[1])){
+ openExample(route[1]).catch(e=>status('projectError',e));
+}
 }
 </script>
 </body></html>
