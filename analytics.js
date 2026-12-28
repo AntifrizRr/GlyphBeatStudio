@@ -6,9 +6,10 @@
   const domain = 'glyphbeat.com';
   const landingPaths = ['/', '/index.html', '/en.html', '/ru.html'];
   const library = ['/ringtones/', '/ru/ringtones/'].includes(location.pathname);
+  const video = /^\/(?:ru\/)?videos\/(?:(make-a-glyph-ringtone|phone-2-incoming-call|compare-glyph-patterns|four-second-ringtone)\/)?$/.exec(location.pathname);
   const guide = ['/glyph-composer/', '/ru/glyph-composer/'].includes(location.pathname);
   const editor = location.pathname === '/editor.html';
-  if (location.origin !== 'https://' + domain || (!editor && !library && !guide && !landingPaths.includes(location.pathname)) || !website ||
+  if (location.origin !== 'https://' + domain || (!editor && !video && !library && !guide && !landingPaths.includes(location.pathname)) || !website ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
 
   // Keep campaign attribution, never arbitrary URL parameters or referral paths.
@@ -109,7 +110,8 @@
     const href = new URL(link.href);
     if (link.classList.contains('launch')) {
       const name = library && /^#(tide|beat|layers|cycle|make|demo)-(en|ru)$/.exec(href.hash);
-      if (name) event('editor_open_click', {placement:'library', example:name[1]});
+      if (video) event('editor_open_click', {placement:'videos', clip:video[1] || 'gallery'});
+      else if (name) event('editor_open_click', {placement:'library', example:name[1]});
       else event('editor_open_click', {placement:guide?'composer':link.closest('.actions')?'hero':'guide'});
     } else if (link.classList.contains('zip')) {
       event('editor_download_click', {placement:link.closest('.actions')?'hero':'guide'});

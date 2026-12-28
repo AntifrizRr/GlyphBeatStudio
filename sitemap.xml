@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://glyphbeat.com/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://glyphbeat.com/ru.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://glyphbeat.com/editor.html</loc><lastmod>2026-12-28</lastmod></url>
@@ -7,4 +7,86 @@
   <url><loc>https://glyphbeat.com/ru/glyph-composer/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://glyphbeat.com/ringtones/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://glyphbeat.com/ru/ringtones/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://glyphbeat.com/videos/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://glyphbeat.com/videos/make-a-glyph-ringtone/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kvOtjghzMZU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>How to make a Glyph ringtone for Nothing Phone</video:title>
+      <video:description>Follow a ringtone from the first audio clip to the exported OGG. See how to choose a section of a song and adjust the lights in GlyphBeat Studio.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/kvOtjghzMZU</video:player_loc>
+      <video:duration>44</video:duration>
+      <video:publication_date>2026-12-17T08:00:03-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://glyphbeat.com/videos/phone-2-incoming-call/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/lP3U22hFz2o/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Glyph lights on a real Nothing Phone (2) call</video:title>
+      <video:description>Do the lights still follow the ringtone with the screen off? See the result in Glyph Composer and on a real incoming call on Nothing Phone (2).</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/lP3U22hFz2o</video:player_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-21T08:00:30-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://glyphbeat.com/videos/compare-glyph-patterns/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/UybamARRWp0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Two Glyph ringtone patterns on Nothing Phone (2)</video:title>
+      <video:description>Compare patterns A and B with the sound on. Watch where the first flash lands, then listen for the space between the beats.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/UybamARRWp0</video:player_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-19T07:00:07-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://glyphbeat.com/videos/four-second-ringtone/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/vwta5Kbj0bI/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>A four-second Glyph ringtone for Nothing Phone (2)</video:title>
+      <video:description>This ringtone runs for four seconds. Watch the last second with the sound on to hear what happens when the lights go dark.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/vwta5Kbj0bI</video:player_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-16T08:00:26-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://glyphbeat.com/ru/videos/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://glyphbeat.com/ru/videos/make-a-glyph-ringtone/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kvOtjghzMZU/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Как сделать рингтон с глифами для Nothing Phone</video:title>
+      <video:description>В этом 44-секундном обзоре показан путь от фрагмента песни до готового OGG. Посмотри, как выбрать отрывок и настроить подсветку в микшере GlyphBeat Studio.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/kvOtjghzMZU</video:player_loc>
+      <video:duration>44</video:duration>
+      <video:publication_date>2026-12-17T08:00:03-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://glyphbeat.com/ru/videos/phone-2-incoming-call/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/lP3U22hFz2o/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Как светятся глифы при звонке на Nothing Phone (2)</video:title>
+      <video:description>Будут ли глифы мигать в такт, когда экран выключен? Сравни предпросмотр в Glyph Composer с реальным входящим звонком на Nothing Phone (2).</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/lP3U22hFz2o</video:player_loc>
+      <video:duration>21</video:duration>
+      <video:publication_date>2026-12-21T08:00:30-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://glyphbeat.com/ru/videos/compare-glyph-patterns/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/UybamARRWp0/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Два варианта подсветки рингтона на Nothing Phone (2)</video:title>
+      <video:description>Сравни варианты A и B со звуком. Обрати внимание, на какой удар приходится первая вспышка и сколько длится пауза между ними.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/UybamARRWp0</video:player_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-19T07:00:07-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://glyphbeat.com/ru/videos/four-second-ringtone/</loc><lastmod>2026-12-28</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/vwta5Kbj0bI/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Четырёхсекундный рингтон для Nothing Phone (2)</video:title>
+      <video:description>Сам рингтон длится четыре секунды. На последней глифы гаснут. Включи звук и послушай, как пауза в подсветке меняет ощущение ритма.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/vwta5Kbj0bI</video:player_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-12-16T08:00:26-08:00</video:publication_date>
+    </video:video>
+  </url>
 </urlset>

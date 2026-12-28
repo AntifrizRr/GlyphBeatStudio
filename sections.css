@@ -8,3 +8,12 @@ nav [aria-current=page]{color:white;text-decoration:underline;text-decoration-co
  header nav{justify-content:space-between;gap:4px;flex-wrap:wrap;font-size:clamp(.68rem,3.28vw,.89rem)}
 }
 @media(max-width:359px){header .brand img{width:90px}header .editorLink{font-size:.73rem;padding-inline:8px}}
+
+@media(max-width:540px){
+ header nav{justify-content:space-between;gap:3px;font-size:clamp(.64rem,3.03vw,.86rem)}
+ header nav a{letter-spacing:-.025em}
+}
+@media(max-width:357px){
+ header nav{justify-content:center;column-gap:12px;font-size:.75rem}
+ header nav a{padding-block:8px}
+}

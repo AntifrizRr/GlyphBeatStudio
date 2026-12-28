@@ -192,3 +192,13 @@ h1{font-size:5.15vw}.copy p{font-size:1.03rem;max-width:22em}.copy{max-width:56%
 @media(max-width:530px){.sampleLinks{flex-direction:column;gap:0}.sampleLinks span{display:none}}
 @media(max-width:760px){.subactions{justify-content:center}}
 @media(max-width:359px){#watch{width:auto}}
+
+@media(min-width:961px) and (max-width:1300px){
+ header nav{gap:clamp(13px,1.55vw,20px);white-space:nowrap}
+}
+@media(min-width:961px) and (max-width:1040px){
+ header nav{font-size:.84rem}
+ header .tools{gap:13px}
+}
+.startGrid .moreVideos{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:.93rem}
+.startGrid .moreVideos:hover{color:#ff5559}
