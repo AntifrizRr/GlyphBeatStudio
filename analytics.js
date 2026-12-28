@@ -5,9 +5,10 @@
   const website = tag.dataset.site;
   const domain = 'glyphbeat.com';
   const landingPaths = ['/', '/index.html', '/en.html', '/ru.html'];
+  const library = ['/ringtones/', '/ru/ringtones/'].includes(location.pathname);
   const guide = ['/glyph-composer/', '/ru/glyph-composer/'].includes(location.pathname);
   const editor = location.pathname === '/editor.html';
-  if (location.origin !== 'https://' + domain || (!editor && !guide && !landingPaths.includes(location.pathname)) || !website ||
+  if (location.origin !== 'https://' + domain || (!editor && !library && !guide && !landingPaths.includes(location.pathname)) || !website ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
 
   // Keep campaign attribution, never arbitrary URL parameters or referral paths.
@@ -107,11 +108,13 @@
     if (!link) return;
     const href = new URL(link.href);
     if (link.classList.contains('launch')) {
-      event('editor_open_click', {placement: guide?'composer':link.closest('.actions')?'hero':'guide'});
+      const name = library && /^#(tide|beat|layers|cycle|make|demo)-(en|ru)$/.exec(href.hash);
+      if (name) event('editor_open_click', {placement:'library', example:name[1]});
+      else event('editor_open_click', {placement:guide?'composer':link.closest('.actions')?'hero':'guide'});
     } else if (link.classList.contains('zip')) {
       event('editor_download_click', {placement:link.closest('.actions')?'hero':'guide'});
     } else if (href.pathname.endsWith('.ogg') && trackName(link.href)) {
-      event('ringtone_download_click', {track:trackName(link.href), placement:guide?'composer':link.id==='saveTrack'?'player':'faq'});
+      event('ringtone_download_click', {track:trackName(link.href), placement:library?'library':guide?'composer':link.id==='saveTrack'?'player':'faq'});
     } else if (href.hostname === 'github.com') {
       const target = href.pathname.endsWith('/GlyphBeatStudio')?'repository':
         href.pathname.includes('/releases')?'release':href.pathname.includes('/issues')?'feedback':'license';
@@ -123,13 +126,13 @@
   document.addEventListener('click', clicks);
   document.addEventListener('auxclick', e => { if (e.button === 1) clicks(e); });
 
-  if (guide) {
+  if (guide || library) {
     for (const audio of document.querySelectorAll('audio')) {
       let started = false;
       audio.addEventListener('ended', () => { started = false; });
       audio.addEventListener('playing', () => {
         const track = trackName(audio.src);
-        if (track && !started) event('ringtone_play', {track});
+        if (track && !started) event('ringtone_play', {track, placement:library?'library':'composer'});
         started = true;
       });
     }
