@@ -5,11 +5,14 @@
   const website = tag.dataset.site;
   const domain = 'glyphbeat.com';
   const landingPaths = ['/', '/index.html', '/en.html', '/ru.html'];
+  const section = location.pathname.replace(/^\/ru\//,'/');
+  const phone = ["/nothing-phone-2-ringtones/", "/nothing-phone-3-glyph-matrix/", "/nothing-phone-4a-ringtones/", "/nothing-phone-4a-pro-glyph-matrix/"].includes(section);
+  const lesson = ["/guides/", "/guides/custom-nothing-phone-ringtone/", "/guides/sync-glyph-lights-to-music/", "/guides/glyph-lights-not-working/", "/guides/glyph-composer-alternatives/", "/guides/create-glyph-matrix-animations/"].includes(section);
   const library = ['/ringtones/', '/ru/ringtones/'].includes(location.pathname);
-  const video = /^\/(?:ru\/)?videos\/(?:(make-a-glyph-ringtone|phone-2-incoming-call|compare-glyph-patterns|four-second-ringtone)\/)?$/.exec(location.pathname);
+  const video = /^\/(?:ru\/)?videos\/(?:(make-a-glyph-ringtone|phone-2-incoming-call|compare-glyph-patterns|four-second-ringtone|jingle-bells-phone-2|jingle-bells-three-patterns)\/)?$/.exec(location.pathname);
   const guide = ['/glyph-composer/', '/ru/glyph-composer/'].includes(location.pathname);
   const editor = location.pathname === '/editor.html';
-  if (location.origin !== 'https://' + domain || (!editor && !video && !library && !guide && !landingPaths.includes(location.pathname)) || !website ||
+  if (location.origin !== 'https://' + domain || (!editor && !phone && !lesson && !video && !library && !guide && !landingPaths.includes(location.pathname)) || !website ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
 
   // Keep campaign attribution, never arbitrary URL parameters or referral paths.
@@ -108,16 +111,18 @@
     const link = e.target.closest('a[href]');
     if (!link) return;
     const href = new URL(link.href);
-    if (link.classList.contains('launch')) {
+    if (link.hasAttribute?.('data-library') && link.closest('.actions')) event('library_open_click',{placement:'hero'});
+    else if (link.classList.contains('launch')) {
       const name = library && /^#(tide|beat|layers|cycle|make|demo)-(en|ru)$/.exec(href.hash);
-      if (video) event('editor_open_click', {placement:'videos', clip:video[1] || 'gallery'});
+      if (phone || lesson) event('editor_open_click',{placement:phone?'model':'article'});
+      else if (video) event('editor_open_click', {placement:'videos', clip:video[1] || 'gallery'});
       else if (name) event('editor_open_click', {placement:'library', example:name[1]});
       else event('editor_open_click', {placement:guide?'composer':link.closest('.actions')?'hero':'guide'});
     } else if (link.classList.contains('zip')) {
-      event('editor_download_click', {placement:link.closest('.actions')?'hero':'guide'});
+      event('editor_download_click', {placement:link.closest('.copy')?'hero':'guide'});
     } else if (href.pathname.endsWith('.ogg') && trackName(link.href)) {
-      event('ringtone_download_click', {track:trackName(link.href), placement:library?'library':guide?'composer':link.id==='saveTrack'?'player':'faq'});
-    } else if (href.hostname === 'github.com') {
+      event('ringtone_download_click', {track:trackName(link.href), placement:phone?'model':lesson?'article':library?'library':guide?'composer':link.id==='saveTrack'?'player':'faq'});
+    } else if (href.hostname === 'github.com' && href.pathname.startsWith('/AntifrizRr/GlyphBeatStudio')) {
       const target = href.pathname.endsWith('/GlyphBeatStudio')?'repository':
         href.pathname.includes('/releases')?'release':href.pathname.includes('/issues')?'feedback':'license';
       event('github_click',{target});
@@ -128,13 +133,13 @@
   document.addEventListener('click', clicks);
   document.addEventListener('auxclick', e => { if (e.button === 1) clicks(e); });
 
-  if (guide || library) {
+  if (guide || library || phone || lesson) {
     for (const audio of document.querySelectorAll('audio')) {
       let started = false;
       audio.addEventListener('ended', () => { started = false; });
       audio.addEventListener('playing', () => {
         const track = trackName(audio.src);
-        if (track && !started) event('ringtone_play', {track, placement:library?'library':'composer'});
+        if (track && !started) event('ringtone_play', {track, placement:phone?'model':lesson?'article':library?'library':'composer'});
         started = true;
       });
     }

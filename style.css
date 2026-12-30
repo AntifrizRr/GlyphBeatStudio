@@ -202,3 +202,18 @@ h1{font-size:5.15vw}.copy p{font-size:1.03rem;max-width:22em}.copy{max-width:56%
 }
 .startGrid .moreVideos{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:.93rem}
 .startGrid .moreVideos:hover{color:#ff5559}
+
+.copy .actions .primary{padding-inline:clamp(14px,1.66vw,30px)}
+.copy .actions .ghost{padding-inline:clamp(14px,1.48vw,26px)}
+.copy .subactions{gap:18px;flex-wrap:wrap}
+.copy .subactions a{display:inline-flex;align-items:center;min-height:44px;font-size:.86rem;gap:7px;color:#c9c9c9}
+.copy .subactions a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.copy .subactions .zip svg{width:16px;height:16px}
+@media(max-width:780px){.copy .subactions{justify-content:center}}
+@media(max-width:530px){
+ .copy .actions .btn{font-size:clamp(.77rem,3.28vw,.94rem);padding-inline:8px}
+ .copy .subactions{gap:14px}
+ .copy .subactions a,.copy #watch{font-size:clamp(.75rem,3.2vw,.88rem)}
+}
+@media(min-width:360px) and (max-width:405px){.copy .actions .btn svg{display:none}}
+@media(max-width:359px){.copy .subactions{gap:10px}.copy .subactions .zip svg{display:none}}

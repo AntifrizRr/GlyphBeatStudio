@@ -1,0 +1,80 @@
+.explore{overflow:visible}
+.explore h1{white-space:normal;letter-spacing:-.058em;font-size:clamp(2.15rem,5.45vw,4.25rem);text-wrap:balance;line-height:1.04;max-width:22ch}
+.explore p{line-height:1.62;overflow-wrap:anywhere}
+.explore h2,.directory h2{font-size:clamp(1.55rem,3.7vw,2.35rem);text-wrap:balance;margin:0 0 23px;letter-spacing:-.047em}
+.explore .btn{display:inline-flex;flex:none;width:auto;height:50px;font-size:.96rem;padding:0 23px}
+.back,.pathLink{display:inline-flex;min-height:44px;align-items:center;gap:10px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#777;font-size:.94rem}
+.back{margin-top:18px;color:#ccc}
+.pathLink span,.back:hover,.pathLink:hover,.clipLink:hover b{color:#ff5c62}
+.titleBox{padding:clamp(28px,5vw,56px) 0 32px}
+.titleBox p{font-size:clamp(1.04rem,1.65vw,1.28rem);max-width:58ch;margin-top:22px;line-height:1.52}
+.back+article .titleBox{padding-top:23px;border-bottom:1px solid var(--line)}
+.guideCards{border-top:1px solid #303030}
+.guideCards a{display:grid;align-items:center;grid-template-columns:32px 1fr auto;gap:12px;border-bottom:1px solid #303030;padding:20px 0}
+.guideCards b{font-size:clamp(1.05rem,1.95vw,1.35rem);letter-spacing:-.03em;line-height:1.38}
+.guideCards em{font-size:1.3rem;color:#aaa}
+.guideCards a:hover b,.guideCards a:hover em{color:#ff5c62}
+.guideCards+.pathLink{margin-top:14px}
+.phoneLinks{display:flex;flex-wrap:wrap;gap:12px}
+.phoneLinks a{flex:1 1 190px;padding:20px;border-radius:15px;border:1px solid #383838;background:linear-gradient(130deg,#171717,#0e0e0e)}
+.phoneLinks small,.clipLink small{font:.79rem var(--mono);color:#bcbcbc;display:block;text-transform:uppercase;letter-spacing:.06em}
+.phoneLinks b{display:flex;justify-content:space-between;margin-top:16px;letter-spacing:-.03em;font-size:1.15rem}
+.phoneLinks a:hover{border-color:#ff454a}
+.modelJump{margin-bottom:10px}
+.story,.tryGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:7%;align-items:start}
+.story{border-bottom:1px solid var(--line)}
+.story .step{padding:32px 0}
+.story .step:last-child{border:0}
+.step h2{font-size:clamp(1.4rem,2.6vw,1.77rem);display:flex;align-items:baseline;gap:16px;line-height:1.22;margin-bottom:14px}
+.step h2 em{font:700 .9rem var(--mono);letter-spacing:.03em}
+.step p{margin:0;color:#c9c9c9}
+.step .pathLink{margin-top:10px}
+.inlineLinks{display:flex;gap:4px 24px;flex-wrap:wrap}
+.story aside{position:sticky;top:28px;margin:32px 0}
+.story aside .btn{margin-bottom:26px}
+.clipLink{display:block;border-radius:16px;overflow:hidden;border:1px solid #303030;background:#121212}
+.clipLink img{display:block;aspect-ratio:16/9;width:100%;height:auto;object-fit:cover}
+.clipLink span{padding:18px;display:block}
+.clipLink b{display:block;line-height:1.35;font-size:1.1rem;letter-spacing:-.025em;margin-top:9px}
+.clipLink+.pathLink{margin-top:10px}
+.calc{padding:20px 23px;background:#151515;border-radius:16px;margin-top:24px;border:1px solid #333}
+.calc div,.calc label{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.calc div{border-top:1px solid #303030;padding:9px 0;color:#ccc}
+.calc b{font:700 1rem var(--mono);color:white}
+.calc label b{font-size:1.24rem;color:#ff6367}
+.calc input{display:block;position:static;width:100%;margin:4px 0 12px;accent-color:#ff4348;height:40px;cursor:pointer;touch-action:pan-y}
+.calc small{display:block;color:#aaa;margin-top:8px}
+.modelHero{display:grid;grid-template-columns:1.32fr 1fr;gap:5%;align-items:center;padding-top:26px}
+.modelHero h1{font-size:clamp(2.5rem,5vw,3.9rem)}
+.modelHero .verify{color:#d9d9d9;font-size:.87rem;margin-bottom:22px}
+.verify:before{content:'';display:inline-block;background:#f33;width:7px;height:7px;border-radius:50%;margin-right:8px}
+.matrixDemo,.modelPhoto,.bars{position:relative;isolation:isolate;text-align:center}
+.matrixDemo:before,.modelPhoto:before,.bars:before{content:'';position:absolute;inset:0 -6%;z-index:-1;background:radial-gradient(#ef2b32 1.3px,transparent 1.8px) center/10px 10px;mask-image:radial-gradient(ellipse,#000 13%,transparent 71%)}
+.matrixDemo canvas{display:block;width:min(100%,29vw,290px);height:auto;margin:auto;padding:14px;border-radius:50%;background:#060606;box-shadow:0 0 0 1px #494949,0 0 0 7px #151515}
+.matrixDemo>div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.matrixDemo button{background:#111;border:1px solid #444;border-radius:40px;font-size:.83rem;min-height:44px;padding:0 15px}
+.matrixDemo button[aria-pressed=true]{background:white;color:#101010}
+.modelPhoto img{width:min(180px,45%);height:auto;transform:rotate(13deg)}
+.bars{display:flex;align-items:center;justify-content:center;gap:14px;min-height:290px}
+.lenses,.ledBar{display:flex;padding:12px;gap:9px;background:#171717;border-radius:50px;border:1px solid #444;box-shadow:0 16px 25px #0009}
+.lenses i{width:clamp(34px,4.55vw,55px);aspect-ratio:1;border-radius:50%;border:4px solid #3a3a3a;background:radial-gradient(circle at 55% 35%,#56606f,#16191c 18%,#030303 48%)}
+.ledBar{flex-direction:column;gap:7px;padding:14px 13px}
+.ledBar i{border-radius:2px;width:18px;height:30px;background:#777}
+.ledBar i:nth-child(3),.ledBar i:nth-child(4){background:#fff;box-shadow:0 0 20px #fff7}
+.audioSample{display:grid;grid-template-columns:106px 1fr auto;align-items:center;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.audioSample audio{min-width:0}
+.step .audioSample{margin-top:20px}
+.modelSamples{padding-bottom:16px}
+@media(max-width:850px){.story,.tryGrid{gap:4%}.phoneLinks a{flex-basis:40%}.matrixDemo button{padding-inline:10px}.story .btn{font-size:.87rem;padding:0 14px}.step .audioSample{grid-template-columns:1fr auto}.step .audioSample audio{grid-area:2/1/3/3}}
+@media(max-width:740px){
+ .story,.tryGrid,.modelHero{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+ .story aside{position:static;margin:0 0 30px}
+ .modelHero .eyebrow{font-size:.76rem}.modelHero h1{font-size:min(9vw,3rem)}
+ .matrixDemo canvas{width:205px}.matrixDemo{margin-top:10px}
+ .modelPhoto img{width:122px}.modelPhoto{width:100%}
+ .back{margin-top:8px}.phoneLinks a{padding:14px}.phoneLinks b{font-size:1rem}
+ .audioSample{grid-template-columns:1fr auto;gap:12px}.audioSample audio{grid-area:2/1/3/3}
+ .guideCards a{grid-template-columns:23px 1fr auto;gap:9px}.calc{padding:15px}
+ .bars{min-height:190px}.ledBar i{height:20px}
+ .explore .btn{padding:0 18px;font-size:.91rem}
+}

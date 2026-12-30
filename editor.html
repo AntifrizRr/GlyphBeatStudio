@@ -5076,6 +5076,24 @@ if(route&&(route[1]==='preset'||route[3]===undefined)){
  }
 }
 measure('editor_open');
+// Site examples use the built-in audio in an isolated demo project.
+const profileLink=/^#phone-(en|ru)-(pong|metroid|frogger|froggerpro)-(wave|pulse|alternate|heart|rings|tree|snowflake|snowfall)$/.exec(launchHash);
+if(profileLink && Core.supportsStyle(profileLink[2],profileLink[3])){
+ const [,locale,device,style]=profileLink;
+ applyLanguage(locale,false);
+ async function openProfile(){
+  openingExample=true;
+  try{await $('demo').onclick();}finally{openingExample=false;}
+  if(!exampleMode)return;
+  const matrix=!!Core.profiles[device].matrix;
+  const item=holidayPresets.find(x=>(matrix?x.figure:x.style)===style);
+  const values=item?(matrix?item.values:{gain:85,bed:32,contrast:120,tail:style==='alternate'?140:180}):{};
+  const key=item?.key||'option_'+style;
+  usePreset(factoryPreset({key,style,values},device));
+  $('title').value=Core.profiles[device].name+' '+t(key);
+ }
+ openProfile().catch(e=>status('projectError',e));
+}
 if(route&&route[3]===undefined){
  if(route[1]==='demo')$('demo').onclick().catch(e=>status('statusFileError',e));
  const examples={"beat":{"format":"GlyphBeatStudioProject","version":1,"source":"builtin-demo-v1","sourceName":"GlyphBeat Demo","title":"Phone2 Beat Check 4.3","clip":[0,4],"cursor":0,"mode":"manual","loop":false,"preset":{"format":"GlyphBeatStudioPreset","version":2,"device":"pong","style":"wave","direction":"forward","mixer":[{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100}],"values":{"gain":75,"sens":50,"tail":180,"shift":0,"bass":100,"mid":100,"treble":100,"bed":65,"speed":100,"width":100,"contrast":100}},"tracks":{"pong":[{"group":0,"start":0,"end":0.25,"level":100},{"group":2,"start":0.5,"end":0.75,"level":100},{"group":4,"start":1,"end":1.25,"level":100},{"group":0,"start":2,"end":2.25,"level":100},{"group":2,"start":2.5,"end":2.75,"level":100},{"group":4,"start":3,"end":3.25,"level":100},{"group":0,"start":3.5,"end":3.75,"level":100},{"group":2,"start":3.5,"end":3.75,"level":100},{"group":4,"start":3.5,"end":3.75,"level":100}]},"sequencer":{"bpm":120,"division":2,"level":100}},"layers":{"format":"GlyphBeatStudioProject","version":2,"source":"builtin-demo-v1","sourceName":"GlyphBeat Demo","title":"Phone2 Layers Check 5.0","clip":[0,4],"cursor":0,"mode":"layers","loop":false,"preset":{"format":"GlyphBeatStudioPreset","version":2,"device":"pong","style":"chase","direction":"forward","mixer":[{"source":"off","level":100},{"source":"off","level":100},{"source":"pattern","level":100},{"source":"off","level":100},{"source":"off","level":100}],"values":{"gain":100,"sens":50,"tail":380,"shift":0,"bass":100,"mid":100,"treble":100,"bed":0,"speed":100,"width":140,"contrast":100}},"tracks":{"pong":[{"group":0,"start":2,"end":2.25,"level":100},{"group":4,"start":2.5,"end":2.75,"level":100},{"group":2,"start":3,"end":3.25,"level":100},{"group":0,"start":3.5,"end":3.75,"level":100},{"group":2,"start":3.5,"end":3.75,"level":100},{"group":4,"start":3.5,"end":3.75,"level":100}]},"sequencer":{"bpm":120,"division":2,"level":100},"layers":{"auto":{"enabled":true,"level":40},"manual":{"enabled":true,"level":100}}},"cycle":{"format":"GlyphBeatStudioProject","version":3,"source":"builtin-demo-v1","sourceName":"GlyphBeat Demo","title":"Phone2 Cycle Check 5.1","clip":[0,12],"cursor":0,"mode":"layers","loop":false,"preset":{"format":"GlyphBeatStudioPreset","version":2,"device":"pong","style":"chase","direction":"forward","mixer":[{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100},{"source":"pattern","level":100}],"values":{"gain":100,"sens":50,"tail":380,"shift":0,"bass":100,"mid":100,"treble":100,"bed":15,"speed":100,"width":150,"contrast":100}},"tracks":{"pong":[{"group":0,"start":5.5,"end":5.75,"level":100},{"group":2,"start":5.5,"end":5.75,"level":100},{"group":4,"start":5.5,"end":5.75,"level":100},{"group":0,"start":11.5,"end":11.75,"level":100},{"group":2,"start":11.5,"end":11.75,"level":100},{"group":4,"start":11.5,"end":11.75,"level":100}]},"sequencer":{"bpm":120,"division":2,"level":100},"layers":{"auto":{"enabled":true,"level":75},"manual":{"enabled":true,"level":100}},"cycle":{"enabled":true,"steps":[{"style":"chase","bars":1},{"style":"spectrum","bars":1},{"style":"alternate","bars":1}]}}};

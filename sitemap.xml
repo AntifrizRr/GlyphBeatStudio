@@ -1,14 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://glyphbeat.com/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/ru.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/editor.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/glyph-composer/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/ru/glyph-composer/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/ringtones/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/ru/ringtones/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/videos/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/videos/make-a-glyph-ringtone/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru.html</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/editor.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/glyph-composer/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/glyph-composer/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ringtones/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/ringtones/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/videos/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/videos/make-a-glyph-ringtone/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/kvOtjghzMZU/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>How to make a Glyph ringtone for Nothing Phone</video:title>
@@ -18,7 +44,33 @@
       <video:publication_date>2026-12-17T08:00:03-08:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://glyphbeat.com/videos/phone-2-incoming-call/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/videos/jingle-bells-phone-2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kvm0RlnrH-U/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Jingle Bells on a real Nothing Phone (2) call</video:title>
+      <video:description>Watch the Glyph lights on a real Phone (2) during an incoming call. Follow the camera strip and the ring as the rhythm changes.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/kvm0RlnrH-U</video:player_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-29T09:00:36-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/videos/jingle-bells-three-patterns/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/2xFda49DMng/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Three Glyph patterns for Jingle Bells on Phone (2)</video:title>
+      <video:description>Compare three light patterns on the same clip of Jingle Bells. Watch how the movement changes when the audio stays the same.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/2xFda49DMng</video:player_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-12-28T09:00:32-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/videos/phone-2-incoming-call/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/lP3U22hFz2o/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Glyph lights on a real Nothing Phone (2) call</video:title>
@@ -28,7 +80,9 @@
       <video:publication_date>2026-12-21T08:00:30-08:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://glyphbeat.com/videos/compare-glyph-patterns/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/videos/compare-glyph-patterns/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/UybamARRWp0/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Two Glyph ringtone patterns on Nothing Phone (2)</video:title>
@@ -38,7 +92,9 @@
       <video:publication_date>2026-12-19T07:00:07-08:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://glyphbeat.com/videos/four-second-ringtone/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/videos/four-second-ringtone/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/vwta5Kbj0bI/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>A four-second Glyph ringtone for Nothing Phone (2)</video:title>
@@ -48,8 +104,13 @@
       <video:publication_date>2026-12-16T08:00:26-08:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://glyphbeat.com/ru/videos/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://glyphbeat.com/ru/videos/make-a-glyph-ringtone/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/ru/videos/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/videos/make-a-glyph-ringtone/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/kvOtjghzMZU/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Как сделать рингтон с глифами для Nothing Phone</video:title>
@@ -59,7 +120,33 @@
       <video:publication_date>2026-12-17T08:00:03-08:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://glyphbeat.com/ru/videos/phone-2-incoming-call/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/ru/videos/jingle-bells-phone-2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/kvm0RlnrH-U/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Jingle Bells на входящем звонке Nothing Phone (2)</video:title>
+      <video:description>Посмотри, как светится Nothing Phone (2) при входящем звонке под Jingle Bells. Проследи за подсветкой камеры и кольца в такт музыке.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/kvm0RlnrH-U</video:player_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-12-29T09:00:36-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/videos/jingle-bells-three-patterns/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/2xFda49DMng/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Три варианта подсветки Jingle Bells на Phone (2)</video:title>
+      <video:description>Сравни три рисунка глифов на одном и том же фрагменте Jingle Bells. Какой ритм лучше читается на корпусе Nothing Phone (2)?</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/2xFda49DMng</video:player_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-12-28T09:00:32-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/videos/phone-2-incoming-call/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/lP3U22hFz2o/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Как светятся глифы при звонке на Nothing Phone (2)</video:title>
@@ -69,7 +156,9 @@
       <video:publication_date>2026-12-21T08:00:30-08:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://glyphbeat.com/ru/videos/compare-glyph-patterns/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/ru/videos/compare-glyph-patterns/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/UybamARRWp0/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Два варианта подсветки рингтона на Nothing Phone (2)</video:title>
@@ -79,7 +168,9 @@
       <video:publication_date>2026-12-19T07:00:07-08:00</video:publication_date>
     </video:video>
   </url>
-  <url><loc>https://glyphbeat.com/ru/videos/four-second-ringtone/</loc><lastmod>2026-12-28</lastmod>
+  <url>
+    <loc>https://glyphbeat.com/ru/videos/four-second-ringtone/</loc>
+    <lastmod>2026-12-30</lastmod>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/vwta5Kbj0bI/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Четырёхсекундный рингтон для Nothing Phone (2)</video:title>
@@ -88,5 +179,85 @@
       <video:duration>18</video:duration>
       <video:publication_date>2026-12-16T08:00:26-08:00</video:publication_date>
     </video:video>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/guides/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/guides/custom-nothing-phone-ringtone/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/guides/sync-glyph-lights-to-music/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/guides/glyph-lights-not-working/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/guides/glyph-composer-alternatives/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/guides/create-glyph-matrix-animations/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/nothing-phone-2-ringtones/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/nothing-phone-3-glyph-matrix/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/nothing-phone-4a-ringtones/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/nothing-phone-4a-pro-glyph-matrix/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/guides/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/guides/custom-nothing-phone-ringtone/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/guides/sync-glyph-lights-to-music/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/guides/glyph-lights-not-working/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/guides/glyph-composer-alternatives/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/guides/create-glyph-matrix-animations/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/nothing-phone-2-ringtones/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/nothing-phone-3-glyph-matrix/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/nothing-phone-4a-ringtones/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://glyphbeat.com/ru/nothing-phone-4a-pro-glyph-matrix/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>
